@@ -1,0 +1,72 @@
+# =============================================================================
+# MindLock-analysis — public repository
+#
+# This is a SECOND line of defence. The control is the allowlist in
+# code/sync_public.sh: nothing reaches this repository unless it is named there.
+# The rules below exist to catch a file that arrives some other way — a manual
+# copy, an analysis run inside this working tree — and are deliberately blunt.
+#
+# If you find yourself wanting to remove a rule here so that a file can be
+# committed, that is the signal to stop and re-read the "Why the clinical data
+# is withheld" section of README.md.
+# =============================================================================
+
+# ---- imaging, in every form -------------------------------------------------
+*.nii
+*.nii.gz
+*.img
+*.hdr
+*.npy
+*.rds
+*.tsv
+fmriprep/
+fsl_results*/
+featwork/
+FSL/
+Atlas/
+group_model*/
+figures/figdata/
+
+# ---- FSL design matrices and the subject-ID lists that index them -----------
+# design.keep.all is listed separately ON PURPOSE: the glob design.keep does not
+# match it, and 11 such files exist upstream. This is the exact shape of mistake
+# a denylist makes, written out so the next person sees it.
+design.mat
+design.con
+design.grp
+design.keep
+design.keep.all
+
+# ---- controlled-access clinical data ----------------------------------------
+ScaleData/
+*.xlsx
+scalesWithComposite.csv
+imagery_ratings.csv
+profileScore*.csv
+subjects_used.txt
+
+# ---- per-subject imaging derivatives that are NOT published -----------------
+connectivity_long.csv
+connectivity_per_run.csv
+connectivity_halves.csv
+task_occupancy.csv
+rest_occupancy.csv
+H4xH2_subject_level.csv
+H4conn_covariate.csv
+E2_rest_covariates.csv
+# One line of per-participant cope means each, in design.keep order. Found
+# 2026-09-25; they are .txt, which is why a rule on CSV names alone missed them.
+global_cope1.txt
+tissue_cope1.txt
+
+# ---- build artefacts and scratch --------------------------------------------
+*.docx
+tmp_*
+*.bak
+*.bak.*
+.Rhistory
+.RData
+.Rproj.user/
+__pycache__/
+*.pyc
+Rplots.pdf

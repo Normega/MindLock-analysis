@@ -1,0 +1,97 @@
+H4/H5 — between-network connectivity, multilevel models
+Generated: 2026-09-04 18:31:38
+Input:     /media/normega/BigStore/Mindlock/group/connectivity/connectivity_long.csv
+Model:     z ~ Mode + (1 | ParticipantID), Fisher-z, Analytic = reference
+           so b = Decentered - Analytic
+R:         R version 4.6.1 (2026-06-24)
+
+Pre-registered predictions:
+  H4   reduced in decentered (negative)
+  H5a  increased in decentered (positive)
+  H5b  increased in decentered (positive)
+
+
+=== 1. CONFIRMATORY (registered) ===
+window = Maintenance only, signal = median, collapsed over content.
+
+Fixed effect of Mode
+--------------------
+  H4   DMN_pfc:ECN_pfc   b = +0.0989 [+0.0435, +0.1543]  t(55.0) = +3.57  p = <.001  dz = +0.48  direction: OPPOSITE to prediction
+  H5a  SMN:SAL           b = +0.0401 [-0.0170, +0.0972]  t(55.0) = +1.41  p = 0.165  dz = +0.19  direction: AS PREDICTED
+  H5b  VIS:SAL           b = -0.0121 [-0.0687, +0.0446]  t(55.0) = -0.43  p = 0.671  dz = -0.06  direction: OPPOSITE to prediction
+
+  Holm-adjusted across the three registered pairs:
+    H4   p = <.001  -> p_holm = 0.002
+    H5a  p = 0.165  -> p_holm = 0.331
+    H5b  p = 0.671  -> p_holm = 0.671
+
+  Descriptives (mean Fisher-z by mode):
+    H4   DMN_pfc:ECN_pfc  Analytic    n=56  z = +0.565 (sd 0.258)
+    H4   DMN_pfc:ECN_pfc  Decentered  n=56  z = +0.664 (sd 0.254)
+    H5a  SMN:SAL          Analytic    n=56  z = +0.793 (sd 0.296)
+    H5a  SMN:SAL          Decentered  n=56  z = +0.833 (sd 0.285)
+    H5b  VIS:SAL          Analytic    n=56  z = +0.580 (sd 0.203)
+    H5b  VIS:SAL          Decentered  n=56  z = +0.568 (sd 0.246)
+
+
+=== 2. SENSITIVITY (pre-declared) ===
+
+sensitivity: window=maint signal=mean
+-------------------------------------
+  H4   DMN_pfc:ECN_pfc   b = +0.0900 [+0.0324, +0.1475]  t(55.0) = +3.13  p = 0.003  dz = +0.42  direction: OPPOSITE to prediction
+  H5a  SMN:SAL           b = +0.0372 [-0.0210, +0.0954]  t(55.0) = +1.28  p = 0.205  dz = +0.17  direction: AS PREDICTED
+  H5b  VIS:SAL           b = -0.0152 [-0.0719, +0.0414]  t(55.0) = -0.54  p = 0.593  dz = -0.07  direction: OPPOSITE to prediction
+
+sensitivity: window=genmaint signal=med
+---------------------------------------
+  H4   DMN_pfc:ECN_pfc   b = +0.0899 [+0.0399, +0.1400]  t(55.0) = +3.60  p = <.001  dz = +0.48  direction: OPPOSITE to prediction
+  H5a  SMN:SAL           b = +0.0278 [-0.0223, +0.0780]  t(55.0) = +1.11  p = 0.271  dz = +0.15  direction: AS PREDICTED
+  H5b  VIS:SAL           b = -0.0099 [-0.0623, +0.0425]  t(55.0) = -0.38  p = 0.707  dz = -0.05  direction: OPPOSITE to prediction
+
+sensitivity: window=genmaint signal=mean
+----------------------------------------
+  H4   DMN_pfc:ECN_pfc   b = +0.0834 [+0.0315, +0.1353]  t(55.0) = +3.22  p = 0.002  dz = +0.43  direction: OPPOSITE to prediction
+  H5a  SMN:SAL           b = +0.0215 [-0.0299, +0.0730]  t(55.0) = +0.84  p = 0.405  dz = +0.11  direction: AS PREDICTED
+  H5b  VIS:SAL           b = -0.0147 [-0.0670, +0.0377]  t(55.0) = -0.56  p = 0.577  dz = -0.07  direction: OPPOSITE to prediction
+
+
+=== 3. EXPLORATORY: Mode x Content (labelled non-confirmatory) ===
+Not part of the registered test. The Mode:Content term is the connectivity
+analogue of H2. Note build_connectivity.py dropped 12 short content-level
+cells (<100 TRs), so this model is less balanced than the confirmatory one.
+
+  H4 DMN_pfc:ECN_pfc
+    modeDecentered             b = +0.0935  t(160.3) = +2.38  p = 0.018
+    contentSuicide             b = +0.0631  t(159.9) = +1.62  p = 0.108
+    modeDecentered:contentSuicide b = -0.0046  t(159.9) = -0.08  p = 0.934
+
+  H5a SMN:SAL
+    modeDecentered             b = +0.0806  t(160.6) = +1.93  p = 0.055
+    contentSuicide             b = +0.1312  t(160.2) = +3.16  p = 0.002
+    modeDecentered:contentSuicide b = -0.1082  t(160.2) = -1.84  p = 0.068
+
+  H5b VIS:SAL
+    modeDecentered             b = -0.0150  t(160.7) = -0.42  p = 0.675
+    contentSuicide             b = +0.0170  t(160.3) = +0.48  p = 0.633
+    modeDecentered:contentSuicide b = +0.0028  t(160.3) = +0.06  p = 0.956
+
+
+=== Interpretation guards ===
+* N = 55 gives 80% power for dz ~ 0.38. The pre-registration itself notes
+  N = 68 would be needed for d = .5, so null results here do not cleanly
+  distinguish 'no effect' from 'underpowered'. Report the CI, not just p.
+* H5b VIS:SAL runs on ~83% of the registered VIS network (posterior
+  occipital rim outside functional coverage) — see deviations C6.
+* 'strict' is the primary PFC definition for H4 (DMN_pfc = 3480 vox); acc
+  (3846) and wide (4085) are the pre-declared C1 sensitivity analyses, run
+  via code/H4H5_pfc_sensitivity.sh and stored under group/connectivity/
+  variants/. H4 holds under all three; read from the variant outputs rather than
+  typed here, because a hardcoded copy of these numbers went stale once already
+  (see the E1 script's CONCLUSION block for the same failure):
+     strict  b = +0.1036 [+0.0474, +0.1598]  t = +3.69  p = 0.0005  dz = +0.49
+     acc     b = +0.0990 [+0.0426, +0.1554]  t = +3.52  p = 0.0009  dz = +0.47
+     wide    b = +0.0982 [+0.0417, +0.1547]  t = +3.49  p = 0.0010  dz = +0.47
+  NOTE: results generated before 2026-07-27 reported the *acc* masks as the
+  primary (b = +0.0954). The masks had been overwritten by an acc run and
+  backed up under the 'strict' label, so every 'strict' figure up to that
+  point was acc-derived. Corrected; see group/connectivity/C1_PFC_sensitivity.md.

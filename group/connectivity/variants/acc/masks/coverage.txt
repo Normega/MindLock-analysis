@@ -1,0 +1,22 @@
+CAREN networks on the analysis grid   (PFC definition: acc)
+ref grid: cope4d.nii.gz   group mask: 161984 vox
+
+Whole networks:
+  SAL              3464 vox ->   3464 in functional coverage (100.0%)
+  ECN              5933 vox ->   5932 in functional coverage (100.0%)
+  SMN              7649 vox ->   7649 in functional coverage (100.0%)
+  DMN              8426 vox ->   8031 in functional coverage (95.3%)
+  VIS              7435 vox ->   6188 in functional coverage (83.2%)
+
+Prefrontal restriction (definition=acc, AAL indices: 3,4,5,6,7,8,9,10,11,12,19,20,21,22,23,24,28,29,30,31,32,153,154):
+  DMN: 23 AAL regions matched
+  DMN_pfc          3846 vox ->   3650 in functional coverage (94.9%)
+  ECN: 16 AAL regions matched
+  ECN_pfc          2618 vox ->   2617 in functional coverage (100.0%)
+
+Pair overlap (should be ~0 — networks must be disjoint for a between-network r):
+  DMNpfc:ECNpfc: 0 shared voxels
+  SMN:SAL: 0 shared voxels
+  VIS:SAL: 0 shared voxels
+
+masks in /media/normega/BigStore/Mindlock/group/connectivity/masks

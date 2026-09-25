@@ -1,0 +1,94 @@
+E1 — Imagery Differentiation vs Mode Differentiation
+Generated: 2026-09-04 22:28:40 
+Mask threshold: uncorrected p < .05 both tails (LOCKED 2026-07-27 before results)
+Scores: mean over mask voxels of |subject-level cope|.
+R: R version 4.6.1 (2026-06-24) 
+
+=== VARIANT A ===
+  mask voxels: dec>anal 1077 | anal>dec 59731 | union 60808 (overlap 0)
+  subjects: 56
+
+  -- UNION (registered) --
+     r = +0.839 [+0.740, +0.903]  t(54) = +11.35  p = 0.0000   (Spearman rho = +0.733, p = 0.0000)
+     lm: mode = 1.0240 + 0.8486 * imagery   (slope SE 0.0748, p = 0.0000, R2 = 0.705)
+
+  -- decentered>analytic only --
+     r = +0.689 [+0.520, +0.806]  t(54) = +6.98  p = 0.0000   (Spearman rho = +0.588, p = 0.0000)
+     lm: mode = 7.1433 + 0.7201 * imagery   (slope SE 0.1031, p = 0.0000, R2 = 0.475)
+
+  -- analytic>decentered only --
+     r = +0.838 [+0.737, +0.902]  t(54) = +11.27  p = 0.0000   (Spearman rho = +0.720, p = 0.0000)
+     lm: mode = 1.1084 + 0.8455 * imagery   (slope SE 0.0750, p = 0.0000, R2 = 0.702)
+  -- global-amplitude control (101176 control voxels) --
+     r inside E1 mask            = +0.839
+     r in control region         = +0.869   <- same association outside the mask?
+     r(imagery_in, imagery_ctl)  = +0.980
+     r(mode_in,    mode_ctl)     = +0.955
+     PARTIAL r, controlling both control scores = +0.036 [-0.229, +0.296] p = 0.7939
+
+=== VARIANT B ===
+  mask voxels: dec>anal 632 | anal>dec 59094 | union 59726 (overlap 0)
+  subjects: 56
+
+  -- UNION (registered) --
+     r = +0.854 [+0.762, +0.912]  t(54) = +12.06  p = 0.0000   (Spearman rho = +0.742, p = 0.0000)
+     lm: mode = 1.7834 + 0.8464 * imagery   (slope SE 0.0702, p = 0.0000, R2 = 0.729)
+
+  -- decentered>analytic only --
+     r = +0.651 [+0.468, +0.780]  t(54) = +6.30  p = 0.0000   (Spearman rho = +0.631, p = 0.0000)
+     lm: mode = 13.0410 + 0.5682 * imagery   (slope SE 0.0902, p = 0.0000, R2 = 0.424)
+
+  -- analytic>decentered only --
+     r = +0.853 [+0.761, +0.912]  t(54) = +12.01  p = 0.0000   (Spearman rho = +0.738, p = 0.0000)
+     lm: mode = 1.8444 + 0.8448 * imagery   (slope SE 0.0703, p = 0.0000, R2 = 0.728)
+  -- global-amplitude control (102258 control voxels) --
+     r inside E1 mask            = +0.854
+     r in control region         = +0.871   <- same association outside the mask?
+     r(imagery_in, imagery_ctl)  = +0.978
+     r(mode_in,    mode_ctl)     = +0.953
+     PARTIAL r, controlling both control scores = +0.234 [-0.030, +0.468] p = 0.0821
+
+=== Summary across variants and masks ===
+ variant    mask     n     r             ci      p   rho
+  <char>  <char> <int> <num>         <char>  <num> <num>
+       A   union    56 0.839 [+0.74, +0.90] 0.0000 0.733
+       A     dec    56 0.689 [+0.52, +0.81] 0.0000 0.588
+       A     ana    56 0.838 [+0.74, +0.90] 0.0000 0.720
+       A partial    56 0.036 [-0.23, +0.30] 0.7939    NA
+       B   union    56 0.854 [+0.76, +0.91] 0.0000 0.742
+       B     dec    56 0.651 [+0.47, +0.78] 0.0000 0.631
+       B     ana    56 0.853 [+0.76, +0.91] 0.0000 0.738
+       B partial    56 0.234 [-0.03, +0.47] 0.0821    NA
+
+=== CONCLUSION: the raw E1 association is a global-amplitude artefact ===
+The registered analysis returns a very strong association (r = +0.839 variant A,
++0.854 variant B, both p < .0001, R2 ~ 0.70-0.73). It does not survive scrutiny:
+
+  1. The SAME association appears in the control region OUTSIDE the E1 mask,
+     slightly STRONGER (r = +0.869 A, +0.871 B). The effect is not regional.
+  2. Each in-mask score is near-identical to its control-region counterpart
+     (imagery r = 0.980/0.978, mode r = 0.955/0.953 for A/B). The scores are essentially
+     subject-level GLOBAL |cope| amplitude, not differentiation within the H2 regions.
+  3. Partialling the control-region scores out leaves nothing:
+     variant A r = +0.036 [-0.23, +0.30] p = 0.7939 ; variant B r = +0.234 [-0.03, +0.47] p = 0.0821.
+
+Both variants agree. The registered operationalisation -- averaging |cope| over
+voxels -- is confounded with overall signal amplitude (SNR, motion, scaling), so
+it cannot test the E1 hypothesis as intended. E1 is reported as UNINFORMATIVE AS
+SPECIFIED, not as supported. The headline r must not be reported without the
+control analysis beside it.
+
+=== Interpretation guards ===
+* E1 is EXPLORATORY and was not powered. N = 55 detects r ~ .37 at 80% power.
+  The partial correlations above are consistent with a null but do not establish
+  absence of a regionally specific effect.
+* The registered union mask is ~98% the analytic>decentered direction, because
+  decentered>analytic has almost no suprathreshold signal. The union row is
+  therefore close to the analytic>decentered row by construction, and the two
+  should not be treated as independent evidence.
+* Mask defined from the same H2 contrast the Mode score is derived from, so the
+  Mode Differentiation score is circular with respect to mask selection. This is
+  inherent to the registered method.
+* A design that WOULD test E1: normalise each subject's cope map by its own global
+  amplitude (or use % signal change), or contrast in-mask against out-of-mask
+  differentiation as a within-subject ratio, so global SNR cancels.

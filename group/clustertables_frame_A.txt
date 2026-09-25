@@ -1,0 +1,38 @@
+
+### Frame  Analytic > Decentered   (TFCE pcorr<.05; 41335 voxels @2mm)
+   k(vox)   peak t   peak MNI (x y z)  Harvard-Oxford
+   32388    7.81      -62  -34    0      49% Superior Temporal Gyrus, posterior division
+   lmax     7.78       -4  -54   32      53% Cingulate Gyrus, posterior division
+   lmax     7.08      -42   24   -6      65% Frontal Orbital Cortex, 16% Frontal Operculum Cortex
+   lmax     7.00      -58  -58   28      52% Angular Gyrus, 23% Lateral Occipital Cortex
+   lmax     6.83       38  -64  -24      3% Occipital Fusiform Gyrus, 1% Temporal Occipital Fusiform Cortex
+   lmax     6.11      -50  -24   -6      42% Superior Temporal Gyrus, posterior division
+   7526     7.12      -14   56   34      76% Frontal Pole
+   lmax     6.43      -10   40   52      43% Frontal Pole, 30% Superior Frontal Gyrus
+   lmax     5.99       -6   10   62      25% Superior Frontal Gyrus, 10% Juxtapositional Lobule Cortex (formerly Supplementary Motor Cortex)
+   lmax     4.79       -2   62   24      43% Frontal Pole, 3% Superior Frontal Gyrus
+   lmax     4.37       -4   68  -10      60% Frontal Pole
+   lmax     3.95      -26   48   18      65% Frontal Pole
+   1421     5.22      -42   12   50      58% Middle Frontal Gyrus
+   lmax     4.81      -54  -12   40      43% Postcentral Gyrus, 35% Precentral Gyrus
+   lmax     3.67      -60   -8   24      55% Postcentral Gyrus, 18% Precentral Gyrus
+
+### Frame  Decentered > Analytic   (TFCE pcorr<.05; 5341 voxels @2mm)
+   k(vox)   peak t   peak MNI (x y z)  Harvard-Oxford
+   1968     5.80      -10  -34   46      41% Precentral Gyrus, 23% Cingulate Gyrus
+   lmax     5.21      -14  -64   64      65% Lateral Occipital Cortex, superior division
+   lmax     5.12      -42  -80   24      74% Lateral Occipital Cortex, superior division
+   lmax     4.70        2  -44   54      56% Precuneous Cortex, 7% Postcentral Gyrus
+   lmax     4.60      -24  -70   50      64% Lateral Occipital Cortex, superior division
+   lmax     3.47      -26  -52   66      56% Superior Parietal Lobule, 8% Lateral Occipital Cortex
+   1833     6.70      -66  -34   36      45% Supramarginal Gyrus, anterior division
+   lmax     4.74      -48  -42   42      28% Supramarginal Gyrus, posterior division
+   lmax     4.42      -58  -36   54      24% Supramarginal Gyrus, anterior division
+   lmax     4.29      -46  -50   58      26% Supramarginal Gyrus, posterior division
+   lmax     3.16      -30  -52   44      44% Superior Parietal Lobule, 12% Supramarginal Gyrus
+   927      6.66      -24    6   58      40% Superior Frontal Gyrus, 15% Middle Frontal Gyrus
+   lmax     4.22      -14   -8   72      49% Superior Frontal Gyrus, 5% Precentral Gyrus
+   440      5.37       26    2   58      33% Superior Frontal Gyrus, 16% Middle Frontal Gyrus
+   116      5.42      -56  -62    0      34% Lateral Occipital Cortex, inferior division
+   41       3.90       12  -62   62      50% Lateral Occipital Cortex, superior division
+   16       4.82      -50  -52  -14      53% Inferior Temporal Gyrus, temporooccipital part

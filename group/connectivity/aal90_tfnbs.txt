@@ -1,0 +1,23 @@
+Threshold-Free Network-Based Statistic, AAL-90 mode difference
+N = 56, 4005 edges, E = 0.5, H = 3.0, 40 threshold steps, 2000 sign-flips.
+No threshold is chosen; every edge receives a family-wise-corrected p from the
+permutation distribution of the MAXIMUM score.
+
+=== Dec>Ana: 43 of 4005 edges survive FWE < .05 ===
+  spanning 25 nodes: other 7, ECN/FPN 6, SMN 5, DMN 5, SAL 2
+  strongest edges (lowest p_FWE):
+    Frontal_Mid_R          -- Supp_Motor_Area_L       p_FWE = 0.0005
+    Frontal_Mid_R          -- Angular_L               p_FWE = 0.0005
+    Frontal_Inf_Oper_R     -- Supp_Motor_Area_L       p_FWE = 0.0005
+    Frontal_Inf_Oper_R     -- Temporal_Mid_L          p_FWE = 0.0005
+    Frontal_Inf_Tri_R      -- Temporal_Mid_L          p_FWE = 0.0005
+    Supp_Motor_Area_L      -- Parietal_Inf_R          p_FWE = 0.0005
+    Frontal_Inf_Tri_R      -- Supp_Motor_Area_L       p_FWE = 0.0005
+    Frontal_Sup_Medial_L   -- Parietal_Inf_R          p_FWE = 0.0005
+    Frontal_Mid_R          -- Cingulum_Post_L         p_FWE = 0.0010
+    Frontal_Sup_L          -- Frontal_Inf_Tri_R       p_FWE = 0.0010
+    Parietal_Inf_R         -- Angular_L               p_FWE = 0.0010
+    Frontal_Mid_R          -- Temporal_Mid_L          p_FWE = 0.0025
+
+=== Ana>Dec: 0 of 4005 edges survive FWE < .05 ===
+

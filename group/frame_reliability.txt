@@ -1,0 +1,17 @@
+Between-participant reliability of the FRAME contrast (Decentered - Analytic)
+Reconstructed per run as (cope5 + cope6 - cope7 - cope8) / 2, matching
+frame_main_effect_fe.sh. Estimator identical to reliability_icc.R.
+Generated: 2026-09-05 22:37:34 
+
+participants with four complete runs: 52
+
+ROI                                         n   ICC2,1    SB(4)   split-r   ceiling
+Insula, anatomical (independent)           52    0.008    0.032     0.172     0.165
+L SPL/postcentral, anat (indep)            52    0.113    0.337     0.142     0.535
+Supramarginal/angular, anat (indep)        52    0.084    0.268     0.184     0.477
+H2 cluster (functional, circular)          52    0.011    0.044     0.072     0.193
+
+'ceiling' = sqrt(SB(4) * 0.85), the largest brain-behaviour correlation observable
+given a behavioural measure of reliability .85. A non-positive ICC means the measure
+has no detectable between-participant variance and cannot support ANY between-
+participant correlation at any sample size.

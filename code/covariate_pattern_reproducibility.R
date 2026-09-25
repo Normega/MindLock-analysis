@@ -1,0 +1,126 @@
+#!/usr/bin/env Rscript
+# covariate_pattern_reproducibility.R — is there a consistent SPATIAL PATTERN in a covariate
+# effect, even when no voxel survives correction?
+#
+#   Rscript code/covariate_pattern_reproducibility.R [variant]
+#
+# THE QUESTION THIS ANSWERS, AND THE TWO IT REPLACES. Looking at an uncorrected map and
+# feeling that a covariate "tends to reside" somewhere is not a test. Two tempting formalisations
+# are wrong or weak:
+#
+#   * A voxelwise SIGN TEST is invalid. Voxels are heavily spatially autocorrelated, so a
+#     binomial test over ~20,000 voxels has an effective n of a few dozen and will return an
+#     astronomically small p for any map with a slight bias, including pure noise.
+#   * A permutation test on "proportion of voxels positive" IS valid, but asks close to what the
+#     ROI-mean test already asks — and that is null.
+#
+# The claim "there is something there" is really a claim that the effect has a REPRODUCIBLE
+# SPATIAL STRUCTURE. That is directly testable: estimate the covariate slope map in one random
+# half of participants, estimate it in the other half, and ask whether the two agree spatially.
+# If the pattern is real, independent halves reproduce it even when no voxel survives. If it is
+# noise, they do not.
+#
+# THE NULL MATTERS AS MUCH AS THE STATISTIC. Two slope maps could agree merely because both are
+# shaped by shared anatomy, vasculature, susceptibility or global-signal structure. So the null
+# is built by PERMUTING THE COVARIATE within each half and recomputing — which destroys any true
+# covariate effect while preserving every source of shared spatial structure. The comparison is
+# therefore between "halves agree" and "halves agree when the covariate is randomised", which is
+# the right contrast.
+#
+# Reported for the whole analysis mask and, separately, within the independently-defined
+# analytic-reactivity territory, since the hypothesis is specifically about that territory.
+#
+# A NULL RESULT HERE IS INFORMATIVE in a way the whole-brain null is not: it says the effect has
+# no reproducible spatial structure at this sample size, not merely that no voxel cleared a
+# threshold.
+#
+# Reads : fsl_results/<V>/*/fe/cope4.feat/, repo/Data/scalesWithComposite.csv,
+#         group/<V>/{group_mask,SE_reactivity_Anal}/
+# Writes: group/covariate_pattern_reproducibility.txt
+suppressPackageStartupMessages({ library(RNifti); library(data.table) })
+
+ROOT   <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+V      <- (\(a) if (length(a)) a[1] else "A")(commandArgs(trailingOnly = TRUE))
+RES    <- file.path(ROOT, "fsl_results", V)
+G      <- file.path(ROOT, "group", V)
+OUT    <- file.path(ROOT, "group", "covariate_pattern_reproducibility.txt")
+NSPLIT <- as.integer(Sys.getenv("NSPLIT", "300"))
+set.seed(7)
+
+mask <- which(as.vector(readNifti(file.path(G, "group_mask.nii.gz"))) > 0.5)
+terr <- local({
+  f <- file.path(G, "SE_reactivity_Anal", "SE_reactivity_Anal_tfce_corrp_tstat1.nii.gz")
+  if (!file.exists(f)) return(NULL)
+  which(as.vector(readNifti(f))[mask] > 0.9500001)
+})
+cat(sprintf("mask %d voxels; analytic-reactivity territory %s\n", length(mask),
+            if (is.null(terr)) "unavailable" else paste(length(terr), "voxels")))
+
+S <- fread(file.path(ROOT, "repo/Data/scalesWithComposite.csv"))
+S[, sid := sprintf("sub-%03d", as.integer(gsub("\\D", "", as.character(subid))))]
+S[, RRS_total := RRS_brooding + RRS_reflection]
+# Overlay the corrected composite (code/profile_score.R, DepEps winsorised) so this test uses
+# the same risk covariate as the whole-brain H3_risk maps and the ROI follow-ups. The two
+# renderings correlate r = +0.993; RISK_CSV overrides the path.
+RCSV <- Sys.getenv("RISK_CSV", unset = file.path(ROOT, "group", "profileScore.csv"))
+if (file.exists(RCSV)) {
+  R <- fread(RCSV)
+  R[, sid := sprintf("sub-%03d", as.integer(gsub("\\D", "", as.character(subid))))]
+  S[R, on = "sid", profileScore := i.profileScore]
+  cat("risk composite overlaid from", basename(RCSV), "\n")
+}
+
+subs <- sort(basename(list.dirs(RES, recursive = FALSE)))
+subs <- subs[grepl("^sub-", subs)]
+subs <- subs[vapply(subs, function(s)
+  file.exists(file.path(RES, s, "fe/cope4.feat/cope1.nii.gz")), TRUE)]
+
+COV <- c("Rumination (RRS-10 total)" = "RRS_total", "Mindfulness (ffmq)" = "ffmq_total",
+         "Composite risk" = "profileScore")
+
+cat("reading cope4 (Analytic reactivity)...\n")
+Y <- do.call(rbind, lapply(subs, function(s)
+  as.vector(readNifti(file.path(RES, s, "fe/cope4.feat/cope1.nii.gz")))[mask]))
+rownames(Y) <- subs
+
+# Column-wise slope of Y on x (both centred): the covariate effect map.
+slopemap <- function(x, M) {
+  xc <- x - mean(x)
+  as.vector(crossprod(xc, sweep(M, 2, colMeans(M)))) / sum(xc^2)
+}
+
+con <- file(OUT, "w"); wr <- function(...) { cat(sprintf(...), file = con); cat(sprintf(...)) }
+wr("Spatial reproducibility of covariate effect maps (cope4, Analytic reactivity)\n")
+wr("Generated by code/covariate_pattern_reproducibility.R. %d random splits.\n", NSPLIT)
+wr("Statistic: spatial correlation between the slope maps of two independent halves.\n")
+wr("Null: the covariate is permuted within each half, which destroys a true effect while\n")
+wr("preserving anatomy, vasculature and global-signal structure. A voxelwise sign test is\n")
+wr("NOT used — spatial autocorrelation makes it invalid.\n\n")
+wr("%-26s %-22s %6s %10s %10s %9s\n",
+   "covariate", "region", "n", "observed r", "null r", "p")
+
+for (kv in names(COV)) {
+  d <- merge(data.table(sid = subs, i = seq_along(subs)),
+             S[, .(sid, x = get(COV[[kv]]))], by = "sid")
+  d <- d[is.finite(x)]
+  ii <- d$i; xx <- d$x; n <- length(ii); half <- n %/% 2
+  for (rg in c("whole mask", "analytic-react. territory")) {
+    cols <- if (rg == "whole mask") seq_len(ncol(Y)) else terr
+    if (is.null(cols)) next
+    obs <- perm <- numeric(NSPLIT)
+    for (it in seq_len(NSPLIT)) {
+      a <- sample.int(n, half); b <- setdiff(seq_len(n), a)
+      Ya <- Y[ii[a], cols, drop = FALSE]; Yb <- Y[ii[b], cols, drop = FALSE]
+      obs[it]  <- cor(slopemap(xx[a], Ya), slopemap(xx[b], Yb))
+      perm[it] <- cor(slopemap(sample(xx[a]), Ya), slopemap(sample(xx[b]), Yb))
+    }
+    p <- (1 + sum(perm >= mean(obs))) / (NSPLIT + 1)
+    wr("%-26s %-22s %6d %10.4f %10.4f %9.4f\n", kv, rg, n, mean(obs), mean(perm), p)
+  }
+}
+wr("\nHow to read this. 'observed r' is the mean spatial correlation between two independent\n")
+wr("halves' slope maps; 'null r' is the same quantity with the covariate randomised. If the\n")
+wr("two are indistinguishable, the covariate effect has NO reproducible spatial structure at\n")
+wr("this sample size — which is a stronger and more useful statement than 'no voxel survived\n")
+wr("correction', and it is the claim an uncorrected map would otherwise be used to imply.\n")
+close(con); cat(sprintf("\nwrote %s\n", OUT))

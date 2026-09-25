@@ -1,0 +1,36 @@
+Visual coupling under decentering, in LEiDA's band (0.04-0.07 Hz) and window (genmaint)
+EXPLORATORY, unregistered. Generated: 2026-08-31 22:15:18 
+
+parcels per network:
+parcel_net
+       DMN        ECN        SAL        SMN unassigned        VIS 
+        22         14          9         14         15         16 
+
+subject x mode files: 112 | participants: 56
+
+=== All 10 network pairs, Decentered - Analytic (FDR across the 10) ===
+       pair       b     t      p  p_fdr    dz
+     <char>   <num> <num>  <num>  <num> <num>
+ 1: SMN:DMN  0.0297  0.99 0.3268 0.9080  0.13
+ 2: SAL:DMN  0.0141  0.46 0.6460 0.9686  0.06
+ 3: SAL:SMN  0.0094  0.31 0.7547 0.9686  0.04
+ 4: ECN:DMN -0.0012 -0.04 0.9686 0.9686 -0.01
+ 5: ECN:SMN -0.0015 -0.04 0.9658 0.9686 -0.01
+ 6: DMN:VIS -0.0057 -0.17 0.8637 0.9686 -0.02
+ 7: SAL:ECN -0.0121 -0.44 0.6637 0.9686 -0.06
+ 8: SMN:VIS -0.0265 -0.92 0.3632 0.9080 -0.12
+ 9: ECN:VIS -0.0486 -1.57 0.1222 0.6109 -0.21
+10: SAL:VIS -0.0562 -1.92 0.0598 0.5979 -0.26
+
+=== The four VIS pairs, which are what the top-down account predicts ===
+      pair       b     t      p  p_fdr    dz
+    <char>   <num> <num>  <num>  <num> <num>
+1: DMN:VIS -0.0057 -0.17 0.8637 0.9686 -0.02
+2: SMN:VIS -0.0265 -0.92 0.3632 0.9080 -0.12
+3: ECN:VIS -0.0486 -1.57 0.1222 0.6109 -0.21
+4: SAL:VIS -0.0562 -1.92 0.0598 0.5979 -0.26
+
+VIS pairs surviving FDR: 0 of 4. Largest |dz| among them: 0.26
+
+Read this against the LEiDA visual substate effect (dz = +0.43 at k = 4), which
+was computed on the SAME files, band and window.

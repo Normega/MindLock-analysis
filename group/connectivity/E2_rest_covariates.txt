@@ -1,0 +1,20 @@
+E2 — resting-state connectivity covariates
+Generated: 2026-08-31 10:35:14 
+Source: /media/normega/BigStore/Mindlock/group/connectivity/network_ts_rest/bp0.01-0.1 
+N = 54 participants with usable resting-state data
+Resting run length: 750 volumes @ TR 0.8s = 10.0 min
+
+Resting BOLD present for 54 subjects; usable after denoising: 54
+Excluded: none — every subject with a resting run yielded usable data.
+
+Descriptives (Fisher-z):
+  E2_SAL  mean +1.170  sd 0.244  range [+0.721, +1.849]
+  E2_DMN  mean +0.916  sd 0.250  range [+0.444, +1.553]
+
+  correlation between the two covariates: r = +0.848
+
+Component correlations (mean Fisher-z):
+  r_sal_smn  +1.302
+  r_sal_vis  +1.037
+  r_dmn_smn  +0.977
+  r_dmn_vis  +0.856

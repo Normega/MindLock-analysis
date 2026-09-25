@@ -1,0 +1,69 @@
+Table 1 — participant characteristics, analysed imaging sample
+Aggregate statistics only; baseline_combined.xlsx is controlled-access and is not
+distributed. Generated: 2026-09-04 18:31:47 
+
+analysed sample: 53 of 73 baseline completers matched
+
+=== DEMOGRAPHIC, from the screening file (complete for the analysed sample) ===
+  Age, years - M (SD)                37.0 (10.1)   range 22-67   n = 56
+  Gender                             Female: 43; Male: 13   (n = 56, 0 missing)
+  matched from the screening file: 56 of 56
+
+NOTE: 7 depressive-episode counts of 40/99 ('too many to individuate')
+      winsorised to the highest countable value, 12.
+
+=== DEMOGRAPHIC ===
+  Age, years — M (SD)              36.1 (9.1)   range 22.0-57.0   n = 49
+  Gender                             Female: 40; Male: 13   (n = 53, 0 missing)
+  Marital status                     in a relationship: 11; not in a relationship: 3; single: 23; cohabiting: 5; married: 9; divorced: 2   (n = 53, 0 missing)
+  Has children                       yes: 11; no: 42   (n = 53, 0 missing)
+  Employment status                  employed: 39; unemployed: 3; student: 3; sick leave/disability: 5; retired: 1   (n = 51, 2 missing)
+
+=== CLINICAL HISTORY ===
+  Depressive episodes (winsorised)   6.6 (3.1)   range 3.0-12.0   n = 41
+  Age at first depressive episode    17.5 (6.9)   range 3.0-34.0   n = 45
+  In psychotherapy                   yes: 17; no: 36   (n = 53, 0 missing)
+
+=== SUICIDE TRACKING SCALE, past week (0-4) ===
+  Safety screen at baseline. Participants scoring 3+ were excluded, so the
+  ceiling at 2 is the screening rule, not a property of the population.
+  1 Better off dead / wished dead    0.08 (0.33)   max 2   n = 52
+  2 Wanted to harm yourself          0.12 (0.38)   max 2   n = 52
+  3 Thought about suicide            0.31 (0.61)   max 2   n = 52
+  4 Planned suicide                  0.00 (0.00)   max 0   n = 52
+  5 Took steps to prepare            0.00 (0.00)   max 0   n = 52
+  6 Deliberately self-harmed         0.04 (0.20)   max 1   n = 51
+
+=== SYMPTOM SEVERITY (scored scales) ===
+  PHQ                                14.6 (3.9)   range 9-24   n = 53
+  BeckWorst                          20.9 (7.0)   range 6-35   n = 53
+  SUIS                               44.7 (7.7)   range 26-59   n = 53
+  RRS_brooding                       13.5 (3.6)   range 5-20   n = 53
+  RRS_reflection                     14.0 (3.3)   range 6-20   n = 53
+  ffmq_total                         50.1 (8.0)   range 28-69   n = 53
+
+=== SUICIDAL IMAGERY (baseline interview) ===
+  image_vivid                        69.7 (24.9)   range 3.0-100.0   n = 51
+  image_stressful                    39.9 (27.9)   range 0.0-100.0   n = 51
+  image_intrusiveness                9.7 (24.5)   range 0.0-100.0   n = 50
+  image_difficulty                   0.4 (1.0)   range 0.0-4.0   n = 50
+  image_frequency_last_month         1.7 (3.0)   range 0.0-15.0   n = 50
+  image_frequency_when_depressed     57.9 (29.5)   range 1.0-100.0   n = 51
+
+=== NOT TABULATED, and why ===
+  degree: free text, all values distinct, naming courses and institutions.
+    Identifying in combination and only ~half classifiable by keyword. Dropped.
+  ethnicity_1: a single level across the sample, so uninformative as a table row.
+    Worth one sentence in the Methods once the level is confirmed.
+
+=== DENOMINATORS — read before quoting any row ===
+1. BASELINE COVERAGE. 53 of the 56 analysed participants have a baseline record.
+   Rows drawn from baseline_combined.xlsx therefore describe 53 people, not 56.
+   AGE AND GENDER ARE THE EXCEPTION: both are complete for all 56 from the screening
+   file (eligible_deidentified.xlsx) and should be reported at n = 56 in the manuscript.
+2. SUICIDE TRACKING SCALE. The ceiling at 2 is the exclusion rule, not the population.
+   Participants scoring 3+ on any item were screened out for safety. Report these rows
+   as evidence the sample was clinically non-acute at baseline, NOT as a description of
+   lifetime risk. The lifetime inclusion criterion is evidenced separately in the
+   screening file: three_or_more_last_five_years = Yes for all 56.
+3. DEPRESSIVE EPISODES are winsorised, not dropped; see the note above the table.

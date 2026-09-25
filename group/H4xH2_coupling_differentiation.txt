@@ -1,0 +1,33 @@
+H4 connectivity effect x H2 activation differentiation — EXPLORATORY, unregistered
+Generated: 2026-08-31 22:21:13 
+Variant A | N = 56 
+
+conn_diff = z(Dec) - z(Ana), DMN_pfc:ECN_pfc  (POSITIVE = the H4 effect)
+diff_*    = -cope2 in ROI                     (POSITIVE = the H2 effect, Ana > Dec)
+=> POSITIVE r means the two effects travel together within a person.
+
+conn_diff: mean +0.1036 (sd 0.2100)   mean FD: 0.1377 mm (sd 0.0680)
+
+=== Zero-order and motion-partialled correlations ===
+  ROI                              r        95% CI          p    | partial r (FD)     p
+  Insula (anatomical)            -0.234  [-0.47,+0.03]  0.0820  |  -0.176  0.1949
+  Operculum F/C/P (anatomical)   -0.302  [-0.52,-0.04]  0.0238  |  -0.253  0.0602
+  Occipital (anatomical)         -0.041  [-0.30,+0.22]  0.7644  |  -0.010  0.9400
+  H2 cluster (FUNCTIONAL - circular) -0.203  [-0.44,+0.06]  0.1325  |  -0.089  0.5134
+
+  Holm-adjusted across the 3 independent anatomical ROIs: INS p=0.164  OPE p=0.071  OCC p=0.764
+
+=== Sanity: is conn_diff related to motion? ===
+  r(conn_diff, meanFD) = -0.354  p = 0.0074
+
+=== Interpretation guards ===
+* EXPLORATORY and unregistered, run after both H2 and H4 were known. Not a test
+  of any registered hypothesis.
+* N = 55 gives 80% power for r ~ .37. Anything smaller than that is not
+  detectable here, so a null does not establish independence of the two effects.
+* The H2-cluster ROI was selected on the group mean of the same cope and is
+  reported for completeness only; the anatomical ROIs carry the inference.
+* A positive correlation would NOT establish a shared mechanism: both measures
+  derive from the same runs, so shared state (arousal, motion, vigilance) can
+  couple them without any common neural cause. Motion is partialled above;
+  arousal and vigilance are not measured.

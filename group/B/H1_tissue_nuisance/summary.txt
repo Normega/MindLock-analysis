@@ -1,0 +1,15 @@
+H1 tissue-nuisance control (WM+CSF only) — variant B
+N = 56, NPERM = 5000, corrp > 0.950100. Nuisance mask = 5108 voxels, GM-free.
+Analysis-mask base rate: WM 31.0%, cortex 54.9%.
+
+1. BEFORE — no covariate:
+  Suicide > Neutral                         6183 vox   WM  61.4%  cortex  24.1%
+  Neutral > Suicide                         6825 vox   WM  19.3%  cortex  77.8%
+
+2. Whole-mask global covariate (circular — h1_global_control.sh):
+  Suicide > Neutral                        14142 vox   WM  48.2%  cortex  34.2%
+  Neutral > Suicide                        10281 vox   WM  18.4%  cortex  78.4%
+
+3. WM+CSF nuisance covariate (NON-circular — this script):
+  Suicide > Neutral                         8465 vox   WM  59.0%  cortex  25.9%
+  Neutral > Suicide                         7017 vox   WM  19.2%  cortex  77.9%

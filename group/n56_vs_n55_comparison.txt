@@ -1,0 +1,74 @@
+MindLock — group results, N=56 (sub-093 re-included) vs N=55 (archived)
+Generated 2026-08-30 15:37:59. Significant voxels at TFCE p_corr < .05 (corrp > 0.95).
+Archive: group_n55_20260824/    New: group/
+
+VAR  TEST                       TAIL        N55      N56    CHANGE   STATUS
+--------------------------------------------------------------------------------------
+A    Cell_Anal_Neutral          t1        15217    15624       407   both sig
+A    Cell_Anal_Neutral          t2        60691    60609       -82   both sig
+A    Cell_Anal_Suicide          t1        30446    30305      -141   both sig
+A    Cell_Anal_Suicide          t2        50525    50976       451   both sig
+A    Cell_Dec_Neutral           t1        15691    15399      -292   both sig
+A    Cell_Dec_Neutral           t2        58490    58878       388   both sig
+A    Cell_Dec_Suicide           t1        16503    17453       950   both sig
+A    Cell_Dec_Suicide           t2        67607    68010       403   both sig
+A    H1_SuiVsNeu                t1         2606     3795      1189   both sig
+A    H1_SuiVsNeu                t2         6393     6880       487   both sig
+A    H2_DecVsAnal               t1            0        0         0   both null
+A    H2_DecVsAnal               t2        22026    20056     -1970   both sig
+A    H3_ffmq_interaction        t1            0        0         0   both null
+A    H3_ffmq_interaction        t2            0        0         0   both null
+A    H3_ffmq_simple_Anal        t1            0        0         0   both null
+A    H3_ffmq_simple_Anal        t2            0        0         0   both null
+A    H3_ffmq_simple_Dec         t1            0        0         0   both null
+A    H3_ffmq_simple_Dec         t2            0        0         0   both null
+A    H3_risk_interaction        t1            0        0         0   both null
+A    H3_risk_interaction        t2            0        0         0   both null
+A    H3_risk_simple_Anal        t1            0        0         0   both null
+A    H3_risk_simple_Anal        t2            0        0         0   both null
+A    H3_risk_simple_Dec         t1            0        0         0   both null
+A    H3_risk_simple_Dec         t2            0        0         0   both null
+A    H3_rrs_interaction         t1            0        0         0   both null
+A    H3_rrs_interaction         t2            0        0         0   both null
+A    H3_rrs_simple_Anal         t1            0        0         0   both null
+A    H3_rrs_simple_Anal         t2            0        0         0   both null
+A    H3_rrs_simple_Dec          t1            0        0         0   both null
+A    H3_rrs_simple_Dec          t2            0        0         0   both null
+A    SE_reactivity_Anal         t1        17959    16899     -1060   both sig
+A    SE_reactivity_Anal         t2         2646     2763       117   both sig
+A    SE_reactivity_Dec          t1           38       48        10   both sig
+A    SE_reactivity_Dec          t2        10113    10265       152   both sig
+B    Cell_Anal_Neutral          t1        20551    21509       958   both sig
+B    Cell_Anal_Neutral          t2        54828    54673      -155   both sig
+B    Cell_Anal_Suicide          t1        38192    37522      -670   both sig
+B    Cell_Anal_Suicide          t2        43717    45015      1298   both sig
+B    Cell_Dec_Neutral           t1        19717    19632       -85   both sig
+B    Cell_Dec_Neutral           t2        51945    52357       412   both sig
+B    Cell_Dec_Suicide           t1        21619    21664        45   both sig
+B    Cell_Dec_Suicide           t2        60920    61595       675   both sig
+B    H1_SuiVsNeu                t1         4287     6183      1896   both sig
+B    H1_SuiVsNeu                t2         6453     6825       372   both sig
+B    H2_DecVsAnal               t1            0        0         0   both null
+B    H2_DecVsAnal               t2        19341    19036      -305   both sig
+B    H3_ffmq_interaction        t1            0        0         0   both null
+B    H3_ffmq_interaction        t2            0        0         0   both null
+B    H3_ffmq_simple_Anal        t1            0        0         0   both null
+B    H3_ffmq_simple_Anal        t2            0        0         0   both null
+B    H3_ffmq_simple_Dec         t1            0        0         0   both null
+B    H3_ffmq_simple_Dec         t2            0        0         0   both null
+B    H3_risk_interaction        t1            0        0         0   both null
+B    H3_risk_interaction        t2            0        0         0   both null
+B    H3_risk_simple_Anal        t1            0        0         0   both null
+B    H3_risk_simple_Anal        t2            0        0         0   both null
+B    H3_risk_simple_Dec         t1            0        0         0   both null
+B    H3_risk_simple_Dec         t2            0        0         0   both null
+B    H3_rrs_interaction         t1            0        0         0   both null
+B    H3_rrs_interaction         t2            0        0         0   both null
+B    H3_rrs_simple_Anal         t1            0        0         0   both null
+B    H3_rrs_simple_Anal         t2            0        0         0   both null
+B    H3_rrs_simple_Dec          t1            0        0         0   both null
+B    H3_rrs_simple_Dec          t2            0        0         0   both null
+B    SE_reactivity_Anal         t1        18090    20223      2133   both sig
+B    SE_reactivity_Anal         t2         2659     2943       284   both sig
+B    SE_reactivity_Dec          t1            0        6         6   *** NEWLY SIG ***
+B    SE_reactivity_Dec          t2         8679     9166       487   both sig

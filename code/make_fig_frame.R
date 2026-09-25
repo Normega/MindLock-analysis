@@ -1,0 +1,194 @@
+#!/usr/bin/env Rscript
+# make_fig_frame.R — the frame MAIN effect: which networks each cognitive mode engages.
+#
+#   Rscript code/make_fig_frame.R [variant]        # default A
+#
+# WHY THIS FIGURE EXISTS. Every other level of the study reports a Decentered-vs-Analytic
+# effect — behaviour, coupling (H4/H5), dynamics (LEiDA). Activation was the only level with
+# no frame test, because none of the 13 first-level contrasts is a frame main effect; it was
+# recovered post hoc by frame_main_effect_fe.sh. It is also the ONE map in the study where
+# decentering produces its own suprathreshold activation rather than an absence, so it is the
+# only place the reader can see what decentering recruits rather than only what it suppresses.
+#
+# COLOUR. Overlays here use the MODE hues, not the MAP_* ramp. That is not a violation of
+# palette.R's exception, it is the rule itself: the two tails of this contrast ARE the two
+# cognitive modes, which is exactly the distinction hue is reserved for. The MAP_* exception
+# exists for the SIGN of one effect (H1's two directions, H2's interaction), where hue would
+# otherwise be spent on something that is not mode.
+#
+# PANEL B is computed here from the mask images rather than transcribed, so the bars cannot
+# drift from the maps. It uses the SAME CAREN network masks as H4/H5, deliberately: the
+# activation result and the coupling result then speak one vocabulary, and the reader can put
+# H4's DMN-ECN coupling increase beside the activation dissociation that produces it.
+#
+# Enrichment = (network's share of the significant map) / (network's share of the analysis
+# mask). 1.0x is "no more than the search volume already contains". CAREN tiles only 19.3%
+# of the analysis mask and its five networks do not overlap, so most of both maps is
+# unassigned; the ratios describe the assigned part and the note says so.
+#
+# Reads : figures/figdata/<V>/{std_brain,Frame_dec_t,Frame_anal_t}.nii.gz  (prep_figdata.sh)
+#         group/<V>/Frame_DecVsAnal/, group/<V>/group_mask.nii.gz,
+#         group/connectivity/masks/net_*_cov.nii.gz
+# Writes: figures/Figure_frame.png
+suppressPackageStartupMessages({
+  library(data.table); library(ggplot2); library(cowplot); library(RNifti)
+})
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+source(file.path(ROOT, "code", "fig_brain.R"))
+V   <- (\(a) if (length(a)) a[1] else "A")(commandArgs(trailingOnly = TRUE))
+FD  <- file.path(ROOT, "figures", "figdata", V)
+G   <- file.path(ROOT, "group", V)
+OUT <- file.path(ROOT, "figures", "Figure_frame.png")
+
+# Same threshold convention as prep_figdata.sh / cluster_tables.sh: pcorr < .05 means
+# corrp STRICTLY > 0.95, and fslmaths/R comparisons on `>` would still admit the 0.95
+# level itself if we wrote 0.95, because corrp is quantised at 1/NPERM.
+THR <- 0.9500001
+
+N <- length(readLines(file.path(G, "Frame_DecVsAnal", "design.keep")))
+
+## ---- panel B numbers: network overlap, computed from the masks ----------------
+NETS <- c(ECN = "Executive\ncontrol", SAL = "Salience", SMN = "Somatomotor",
+          DMN = "Default\nmode",      VIS = "Visual")
+gmask <- readNifti(file.path(G, "group_mask.nii.gz")) > 0
+netm  <- lapply(names(NETS), \(n)
+  (readNifti(file.path(ROOT, "group", "connectivity", "masks",
+                       sprintf("net_%s_cov.nii.gz", n))) > 0) & gmask)
+names(netm) <- names(NETS)
+
+sig_of <- function(tail) {
+  p <- readNifti(file.path(G, "Frame_DecVsAnal",
+                           sprintf("Frame_DecVsAnal_tfce_corrp_tstat%d.nii.gz", tail)))
+  (p > THR) & gmask
+}
+SIG <- list(Decentered = sig_of(1), Analytic = sig_of(2))
+
+E <- rbindlist(lapply(names(SIG), \(mode) rbindlist(lapply(names(NETS), \(n) {
+  k <- sum(SIG[[mode]])
+  data.table(mode = mode, net = n,
+             vox   = sum(SIG[[mode]] & netm[[n]]),
+             share = 100 * sum(SIG[[mode]] & netm[[n]]) / k,
+             base  = 100 * sum(netm[[n]]) / sum(gmask))
+}))))
+E[, enrich := share / base]
+E[, mode := factor(mode, levels = c("Analytic", "Decentered"))]
+# Ordered by how strongly decentering engages them: the reciprocal crossover then reads
+# straight off the x-axis instead of having to be hunted for.
+ord <- E[mode == "Decentered"][order(-enrich), net]
+E[, net := factor(net, levels = ord, labels = NETS[ord])]
+cat("network enrichment:\n"); print(E[order(mode, net)])
+cat(sprintf("map sizes: Decentered>Analytic %d vox, Analytic>Decentered %d vox, N = %d\n",
+            sum(SIG$Decentered), sum(SIG$Analytic), N))
+
+# WRITE THE RATIOS TO A FILE. Until 2026-09-05 these existed only on this script's stdout, so
+# the enrichment paragraph in the Results was the one set of numbers in the paper that traced to
+# no file under group/ — which an internal reviewer noticed immediately. The manuscript quotes
+# the `enrich` column.
+EOUT <- file.path(ROOT, "group", "frame_enrichment.txt")
+ecn <- file(EOUT, "w"); ew <- function(...) cat(sprintf(...), file = ecn)
+ew("Network enrichment of the frame (mode) main-effect maps\n")
+ew("Generated by code/make_fig_frame.R, %s. Variant A, N = %d.\n", format(Sys.time(), "%Y-%m-%d %H:%M:%S"), N)
+ew("UNREGISTERED and descriptive. Computed on THRESHOLDED maps (TFCE p_corr < .05) with no\n")
+ew("inferential test: `enrich` is a network's share of the significant voxels divided by its\n")
+ew("share of the analysis mask, so 1.0 means 'present in proportion to its size'. These ratios\n")
+ew("cannot support a claim that one mode recruits a network MORE THAN CHANCE — only that the\n")
+ew("two modes differ in composition, which is what the figure shows.\n\n")
+ew("map sizes: Decentered>Analytic %d vox, Analytic>Decentered %d vox\n\n", sum(SIG$Decentered), sum(SIG$Analytic))
+ew("%-11s %-20s %8s %9s %8s %9s\n", "mode", "network", "vox", "share %", "base %", "enrich")
+for (i in order(E$mode, -E$enrich))
+  ew("%-11s %-20s %8d %9.2f %8.2f %9.2f\n", as.character(E$mode[i]),
+     gsub("\n", " ", as.character(E$net[i])), E$vox[i], E$share[i], E$base[i], E$enrich[i])
+close(ecn); cat("wrote", EOUT, "\n")
+
+## ---- panel A: both directions on one montage ---------------------------------
+ctx  <- brain_ctx(file.path(FD, "std_brain.nii.gz"),
+                  overlays = list(anal = file.path(FD, "Frame_anal_t.nii.gz"),
+                                  dec  = file.path(FD, "Frame_dec_t.nii.gz")))
+lim_a <- ov_limits(ctx, "anal")
+lim_d <- ov_limits(ctx, "dec")
+ramp_dec  <- colorRampPalette(c("#FFE0B8", MODE_ORANGE))(101)
+ramp_anal <- colorRampPalette(c("#C4E2FF", MODE_BLUE))(101)
+
+# Slices are chosen to span the DECENTERED map, not the analytic one. The analytic map is
+# 9x larger and appears on essentially any slice; the decentered map is the scarce thing
+# the figure is about, so it sets the sampling.
+# qlim is trimmed harder than the default c(.02, .98). The decentered map has a thin
+# inferior tail (a 37-voxel occipital cluster near z = 0) that pulls the lowest panel down
+# to a slice carrying almost nothing, where the region labels then point at invisible
+# voxels. Trimming to the 12th percentile puts all four panels where the map actually is.
+ks <- slices_spanning(ctx, overlay = "dec", n = 4, qlim = c(.12, .96))
+seen <- character()
+mk <- function(i) {
+  d <- slice_dt(ctx, "axial", ks[i],
+                paint = list(anal = list(lims = lim_a, ramp = ramp_anal),
+                             dec  = list(lims = lim_d, ramp = ramp_dec)))
+  L <- slice_region_labels(ctx, "dec", ks[i], n = 2, min_sep_mm = 24, min_local = 15,
+                           exclude = seen)
+  if (nrow(L)) { seen <<- c(seen, L$lab); L <- cbind(L, uv_of(ctx, d, "axial", L$x, L$y, L$z)) }
+  brain_panel(d, labels = if (nrow(L)) L else NULL, lr = TRUE,
+              title = z_label(ctx$i2z(ks[i])), base = 9) +
+    coord_fixed(xlim = c(1, diff(ctx$box$x) + 1), ylim = c(1, diff(ctx$box$y) + 1),
+                expand = FALSE)
+}
+brains <- montage_row(lapply(seq_along(ks), mk))
+# Full-width colourbars dwarf the brains they describe, so each is inset into the middle
+# of its half — the same correction Figure 2 applies with its NULL spacers.
+inset <- function(p) plot_grid(NULL, p, NULL, nrow = 1, rel_widths = c(1, 2.6, 1))
+cbars <- plot_grid(inset(cbar_panel(lim_d, ramp_dec,  "t   Decentered > Analytic", base = 8)),
+                   inset(cbar_panel(lim_a, ramp_anal, "t   Analytic > Decentered", base = 8)),
+                   nrow = 1)
+pA <- plot_grid(
+  ggdraw() + draw_label("A   Frame main effect, both directions", fontface = "bold",
+                        size = 11, x = 0, hjust = 0, colour = INK),
+  brains, cbars, ncol = 1, rel_heights = c(0.14, 1, 0.20))
+
+## ---- panel B: the reciprocal network profile ---------------------------------
+brk <- c(0.125, 0.25, 0.5, 1, 2, 4)
+pB <- ggplot(E, aes(net, enrich, fill = mode)) +
+  geom_hline(yintercept = 1, colour = INK2, linetype = "22", linewidth = .45) +
+  geom_col(position = position_dodge(width = .72), width = .62, alpha = .92) +
+  geom_text(aes(label = sprintf("%.2f", enrich),
+                vjust = ifelse(enrich >= 1, -0.45, 1.35)),
+            position = position_dodge(width = .72), size = 2.6, colour = INK2) +
+  scale_fill_manual(values = MODE_PAL, name = NULL) +
+  # Ratios, so the axis is logarithmic: on a linear axis 4.82x would tower and 0.12x would
+  # be an invisible sliver, when they are equally strong departures in opposite directions.
+  scale_y_continuous("enrichment (map share / mask share)",
+                     trans = "log2", breaks = brk,
+                     labels = sprintf("%g×", brk),
+                     limits = c(0.09, 6.4), expand = c(0, 0)) +
+  labs(x = NULL) +
+  theme_ml(10) +
+  theme(axis.text.x = element_text(size = 8, colour = INK),
+        legend.position = "top",
+        plot.margin = margin(2, 4, 2, 8))
+pB <- plot_grid(
+  ggdraw() + draw_label("B   Which networks each mode engages", fontface = "bold",
+                        size = 11, x = 0, hjust = 0, colour = INK),
+  pB, ncol = 1, rel_heights = c(0.09, 1))
+
+## ---- assemble ----------------------------------------------------------------
+ttl <- ggdraw() + draw_label(
+  "Analytic and decentered modes engage reciprocal networks",
+  fontface = "bold", size = 12, x = 0, hjust = 0, colour = INK)
+note <- ggdraw() + draw_label(sprintf(paste0(
+  "Maintenance-period activation, collapsed over content. One-sample TFCE, p_corr < .05, ",
+  "5000 permutations,\nN = %d, Variant A. (A) Decentered > Analytic (%s voxels) is left ",
+  "supramarginal, superior parietal and bilateral\nsuperior frontal; Analytic > Decentered ",
+  "(%s voxels) is precuneus/posterior cingulate, medial prefrontal,\nangular gyrus and ",
+  "lateral temporal. Labels name regions of the decentered map visible on each slice, not\n",
+  "separate clusters. (B) Overlap with the CAREN networks used for H4/H5; the dashed line ",
+  "at 1.0x is the\nanalysis mask's own composition. The five masks do not overlap and tile ",
+  "19.3%% of the analysis mask, so %.0f%%\nand %.0f%% of the two maps ",
+  "are unassigned; ratios describe the assigned part. This contrast is UNREGISTERED\nand ",
+  "exploratory: no first-level contrast estimated a frame main effect, so it was recovered ",
+  "post hoc by\nprecision-weighted fixed effects across runs (frame_main_effect_fe.sh)."),
+  N, format(sum(SIG$Decentered), big.mark = " "), format(sum(SIG$Analytic), big.mark = " "),
+  100 - E[mode == "Decentered", sum(share)], 100 - E[mode == "Analytic", sum(share)]),
+  size = 7.5, x = 0, hjust = 0, colour = MUTED, lineheight = 1.25)
+
+final <- plot_grid(ttl, pA, pB, note, ncol = 1, rel_heights = c(0.08, 1, 1.0, 0.60)) +
+  theme(plot.background = element_rect(fill = SURF, colour = NA))
+ggsave(OUT, final, width = 7.4, height = 8.6, dpi = 400, bg = SURF)
+cat(sprintf("SAVED %s\n  slices z = %s\n", OUT,
+            paste(vapply(ks, \(k) sprintf("%+d", round(ctx$i2z(k))), ""), collapse = ", ")))

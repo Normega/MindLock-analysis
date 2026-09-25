@@ -1,0 +1,27 @@
+Network-Based Statistic, AAL-90 mode difference (Decentered - Analytic)
+N = 56, 4005 edges, 5000 sign-flip permutations. Data-driven: no network
+assignment is used to define components.
+
+ thresh direction   largest comp (edges)  nodes    p_FWE
+    2.0 Dec>Ana                      246     73   0.0700
+    2.0 Ana>Dec                       82     61   0.4337
+    2.5 Dec>Ana                      113     48   0.0308
+    2.5 Ana>Dec                       18     16   0.4133
+    3.0 Dec>Ana                       62     30   0.0062
+    3.0 Ana>Dec                        6      7   0.2468
+    3.5 Dec>Ana                       39     22   0.0006
+    3.5 Ana>Dec                        1      2   0.5241
+
+=== SURVIVING COMPONENTS: which regions, and which systems ===
+
+threshold t > 2.5, Dec>Ana: 113 edges over 48 nodes, p_FWE = 0.0308
+  systems represented: other 13, SMN 10, ECN/FPN 9, DMN 9, SAL 6, VIS 1
+  regions: Angular_L, Angular_R, Caudate_L, Cingulum_Ant_R, Cingulum_Mid_L, Cingulum_Mid_R, Cingulum_Post_L, Cingulum_Post_R, Frontal_Inf_Oper_L, Frontal_Inf_Oper_R, Frontal_Inf_Orb_L, Frontal_Inf_Orb_R, Frontal_Inf_Tri_L, Frontal_Inf_Tri_R, Frontal_Med_Orb_L, Frontal_Mid_L, Frontal_Mid_Orb_L, Frontal_Mid_Orb_R, Frontal_Mid_R, Frontal_Sup_L, Frontal_Sup_Medial_L, Frontal_Sup_Medial_R, Frontal_Sup_Orb_R, Insula_L
+
+threshold t > 3.0, Dec>Ana: 62 edges over 30 nodes, p_FWE = 0.0062
+  systems represented: ECN/FPN 8, other 8, SMN 6, DMN 6, SAL 2
+  regions: Angular_L, Angular_R, Caudate_L, Cingulum_Ant_R, Cingulum_Mid_R, Cingulum_Post_L, Frontal_Inf_Oper_R, Frontal_Inf_Orb_L, Frontal_Inf_Orb_R, Frontal_Inf_Tri_L, Frontal_Inf_Tri_R, Frontal_Mid_L, Frontal_Mid_Orb_L, Frontal_Mid_Orb_R, Frontal_Mid_R, Frontal_Sup_L, Frontal_Sup_Medial_L, Frontal_Sup_Medial_R, Frontal_Sup_Orb_R, Parietal_Inf_L, Parietal_Inf_R, Postcentral_L, Postcentral_R, Precentral_L
+
+threshold t > 3.5, Dec>Ana: 39 edges over 22 nodes, p_FWE = 0.0006
+  systems represented: ECN/FPN 6, other 5, DMN 5, SMN 4, SAL 2
+  regions: Angular_L, Angular_R, Cingulum_Ant_R, Cingulum_Mid_R, Cingulum_Post_L, Frontal_Inf_Oper_R, Frontal_Inf_Orb_L, Frontal_Inf_Tri_R, Frontal_Mid_Orb_R, Frontal_Mid_R, Frontal_Sup_L, Frontal_Sup_Medial_L, Frontal_Sup_Medial_R, Parietal_Inf_L, Parietal_Inf_R, Postcentral_L, Postcentral_R, Putamen_L, Supp_Motor_Area_L, SupraMarginal_R, Temporal_Mid_L, Temporal_Pole_Mid_R

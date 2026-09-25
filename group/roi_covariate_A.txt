@@ -1,0 +1,57 @@
+variant A: 56 subjects
+risk covariate overlaid from profileScore.csv
+
+=== Trait inter-correlations (two-sided) ===
+  ffmq        x rumination : r=-0.06 [-0.32,+0.22] p=0.688 (n=53)
+  ffmq        x risk       : r=-0.25 [-0.49,+0.02] p=0.073 (n=53)
+  rumination  x risk       : r=+0.16 [-0.11,+0.41] p=0.246 (n=53)
+
+=== Focused two-sided brain-behavior tests: zero-order r [95% CI] p  |  partial r p ===
+
+  risk: overall Suicide-Neutral reactivity (circular ROI)
+     ffmq       : r=-0.00 [-0.27,+0.27] p=0.988  (n=53)   partial +0.05 p=0.728 
+     rumination : r=+0.03 [-0.24,+0.30] p=0.806  (n=53)   partial +0.00 p=0.982 
+     risk       : r=+0.20 [-0.08,+0.45] p=0.153  (n=53)   partial +0.20 p=0.155 
+
+  risk/rum: exaggerated ANALYTIC reactivity (occipital)
+     ffmq       : r=+0.20 [-0.07,+0.45] p=0.142  (n=53)   partial +0.22 p=0.117 
+     rumination : r=+0.10 [-0.18,+0.36] p=0.479  (n=53)   partial +0.10 p=0.478 
+     risk       : r=+0.03 [-0.24,+0.30] p=0.818  (n=53)   partial +0.07 p=0.618 
+
+  risk/rum: exaggerated ANALYTIC reactivity (insula)
+     ffmq       : r=-0.02 [-0.29,+0.25] p=0.862  (n=53)   partial +0.01 p=0.944 
+     rumination : r=+0.04 [-0.23,+0.31] p=0.758  (n=53)   partial +0.02 p=0.879 
+     risk       : r=+0.14 [-0.14,+0.39] p=0.330  (n=53)   partial +0.13 p=0.364 
+
+  ANALYTIC reactivity in H2 region
+     ffmq       : r=+0.13 [-0.15,+0.38] p=0.368  (n=53)   partial +0.15 p=0.297 
+     rumination : r=+0.16 [-0.11,+0.42] p=0.238  (n=53)   partial +0.16 p=0.254 
+     risk       : r=+0.05 [-0.22,+0.32] p=0.703  (n=53)   partial +0.06 p=0.658 
+
+  ffmq(-)/risk(+): DECENTERED reduction deficit (precuneus)
+     ffmq       : r=+0.21 [-0.06,+0.45] p=0.131  (n=53)   partial +0.22 p=0.128 
+     rumination : r=-0.21 [-0.45,+0.07] p=0.135  (n=53)   partial -0.21 p=0.138 
+     risk       : r=-0.01 [-0.28,+0.26] p=0.950  (n=53)   partial +0.08 p=0.581 
+
+  ffmq(-)/risk(+): DECENTERED reduction deficit (occipital)
+     ffmq       : r=+0.01 [-0.26,+0.28] p=0.917  (n=53)   partial +0.03 p=0.819 
+     rumination : r=-0.08 [-0.34,+0.20] p=0.575  (n=53)   partial -0.09 p=0.522 
+     risk       : r=+0.07 [-0.20,+0.34] p=0.599  (n=53)   partial +0.09 p=0.514 
+
+  DECENTERED reactivity in H2 region
+     ffmq       : r=+0.10 [-0.18,+0.36] p=0.495  (n=53)   partial +0.08 p=0.561 
+     rumination : r=-0.05 [-0.31,+0.23] p=0.745  (n=53)   partial -0.04 p=0.805 
+     risk       : r=-0.06 [-0.32,+0.21] p=0.675  (n=53)   partial -0.03 p=0.831 
+
+  rum(-)/ffmq: Dec-Anal interaction (occipital, clean)
+     ffmq       : r=-0.19 [-0.44,+0.08] p=0.169  (n=53)   partial -0.19 p=0.179 
+     rumination : r=-0.15 [-0.41,+0.12] p=0.279  (n=53)   partial -0.17 p=0.240 
+     risk       : r=+0.05 [-0.23,+0.31] p=0.736  (n=53)   partial +0.03 p=0.858 
+
+  Dec-Anal interaction in H2 region (circular ROI)
+     ffmq       : r=-0.05 [-0.32,+0.22] p=0.703  (n=53)   partial -0.07 p=0.603 
+     rumination : r=-0.17 [-0.42,+0.10] p=0.211  (n=53)   partial -0.17 p=0.235 
+     risk       : r=-0.06 [-0.32,+0.21] p=0.676  (n=53)   partial -0.05 p=0.734 
+
+* p<.05 two-sided, UNCORRECTED, single ROI mean — exploratory/hypothesis-generating (small N).
+ROIs & vectors in /tmp/roicov_A

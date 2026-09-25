@@ -1,0 +1,51 @@
+Stress test: distress reactivity x composite suicide risk
+Aggregate statistics only; scalesWithComposite.csv is controlled-access.
+Generated: 2026-09-04 18:19:00 
+
+risk composite overlaid from profileScore.csv 
+merged n = 53 (behavioural 56, scales 73)
+
+=== 1. Composite construction: correlation of profileScore with each scale ===
+                  scale     n      r
+                 <char> <int>  <num>
+ 1:   tafs_selfsuicidal    73  0.761
+ 2:  tafs_uncontrolSelf    73  0.731
+ 3:     tafs_poscontrol    73  0.632
+ 4: tafs_uncontrolOther    73  0.375
+ 5:                IFES    73  0.364
+ 6:        RRS_brooding    73  0.336
+ 7:           BeckWorst    73  0.284
+ 8:          ffmq_total    73 -0.250
+ 9:                WBSI    73 -0.234
+10:                 PHQ    73  0.164
+11:      PHQ_Difficulty    73  0.150
+12:      RRS_reflection    73 -0.101
+13:                SUIS    73  0.054
+14:                 CSS    73  0.053
+15:   ReSSI_Perspective    73  0.033
+
+Unit-weighted z-mean of {tafs_selfsuicidal, tafs_uncontrolSelf, tafs_poscontrol}
+  correlates r = 0.7857 with profileScore (n = 73)
+  Cronbach's alpha over those 3 constituents = 0.884 (n = 73)
+
+profileScore regressed on all 15 scales: R2 = 0.7484 (n = 73)
+  -> NOT reproducible from these scales alone. Its construction uses
+     something not in this file, so the composite must be documented
+     from the source rather than inferred here.
+
+=== 2. Headline correlations against an attenuation ceiling ===
+Rating reliabilities are the published Spearman-Brown four-run values.
+Composite reliability taken as alpha = 0.884 (estimated above).
+
+distress_content   r = +0.604 (n = 53)   ceiling = 0.861   within ceiling
+vividness_content  r = +0.456 (n = 53)   ceiling = 0.809   within ceiling
+
+=== 3. Partial correlations controlling for PHQ (depression severity) ===
+measure            r (zero-order)    r | PHQ      n          p
+distress_content               +0.604     +0.603         53     0.0000
+vividness_content              +0.456     +0.454         53     0.0007
+
+For reference, PHQ's own associations:
+  PHQ x distress_content   r = +0.086  p = 0.5397  (n = 53)
+  PHQ x vividness_content  r = +0.072  p = 0.6103  (n = 53)
+  PHQ x profileScore       r = +0.248  p = 0.0735  (n = 53)
