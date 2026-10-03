@@ -115,7 +115,7 @@ prof <- data.frame(
 
 ## DepEps: 40 and 99 are not counts. They are what participants entered when episodes
 ## could not be individuated ("a lot", no clear boundary between one and the next) --
-## confirmed by Norman, 2026-08-31. They are therefore high values, not missing values,
+## confirmed by the study team, 2026-08-31. They are therefore high values, not missing values,
 ## and the pre-2026 rule of setting them to NA discarded 10 of the 50 non-missing
 ## answers AND, because those ten are the most-episodic participants, discarded them
 ## non-randomly. Winsorise to the highest countable answer in the sample instead.

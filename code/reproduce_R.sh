@@ -9,9 +9,10 @@
 #   bash code/reproduce_R.sh --stage behavioural  # behavioural | inputs | analyses | figures | all
 #   bash code/reproduce_R.sh --no-verify          # skip comparison with committed outputs
 #
-# STAGE behavioural IS THE PUBLIC PATH. It runs from repo/Data/BehavioralProcessed.csv
-# and repo/Data/motionQC.csv alone — no FSL outputs, no controlled-access clinical data —
-# and it is the whole of what a stranger cloning the public repository can reproduce.
+# STAGE behavioural IS THE PUBLIC PATH. It starts from the date-scrubbed raw E-Prime
+# logs in repo/Data/eprime/, rebuilds repo/Data/BehavioralProcessed.csv from them, and
+# runs every behavioural analysis on top — no FSL outputs, no controlled-access clinical
+# data. It is the whole of what a stranger cloning the public repository can reproduce.
 # Everything in the other three stages needs imaging derivatives that are shared on
 # request; those stages detect their absence and skip with a message naming what is
 # required, rather than failing with a stack trace.
@@ -62,6 +63,7 @@ pkgmiss(){ Rscript -e "cat(paste(setdiff(c($1), rownames(installed.packages())),
 aptline(){ for p in $1; do printf 'r-cran-%s ' "$(echo "$p" | tr 'A-Z' 'a-z')"; done; }
 MISSING_CORE=$(pkgmiss '"data.table","RNifti","lme4","lmerTest","emmeans","ggplot2","cowplot","ggrepel","ggforce","ggpubr","ggdist","gridExtra","dplyr","tidyr"')
 MISSING_SCALES=$(pkgmiss '"psych","readxl"')
+MISSING_LOGS=$(pkgmiss '"rprime","tidyverse","wrapr"')
 if [ -n "$MISSING_CORE" ]; then
   echo "   R packages MISSING (blocking): $MISSING_CORE"
   echo "     sudo apt install -y $(aptline "$MISSING_CORE")"
@@ -74,6 +76,12 @@ if [ -n "$MISSING_SCALES" ]; then
   echo "     (this project installs R packages as .deb via the r2u repo — see code/setup_R.sh)"
 else
   echo "   R packages (composite): all present"
+fi
+if [ -n "$MISSING_LOGS" ]; then
+  echo "   R packages MISSING (raw-log parsing only): $MISSING_LOGS"
+  echo "     sudo apt install -y $(aptline "$MISSING_LOGS")"
+else
+  echo "   R packages (raw logs): all present"
 fi
 
 # Data inputs. SCALEDATA holds the two item-level workbooks that define profileScore;
@@ -93,6 +101,14 @@ HAVE_BEHAV=1
 for f in repo/Data/BehavioralProcessed.csv repo/Data/motionQC.csv; do
   [ -e "$f" ] && echo "   ok   $f" || { echo "   MISS $f  (blocking)"; HAVE_BEHAV=0; NOTES+=("missing input: $f"); }
 done
+# The raw logs C1 rebuilds BehavioralProcessed.csv from (code/scrub_eprime_logs.R).
+# Without them, or without rprime, stage 0 starts from the committed CSV instead.
+HAVE_LOGS=0
+if [ -d repo/Data/eprime ]; then
+  HAVE_LOGS=1; echo "   ok   repo/Data/eprime/ ($(find repo/Data/eprime -name '*.txt' | wc -l) E-Prime logs)"
+else
+  echo "   --   repo/Data/eprime/ absent: BehavioralProcessed.csv will not be rebuilt from raw logs"
+fi
 
 # Imaging derivatives and controlled-access clinical data. Absent in the public
 # repository by design, so report their absence as a state, not as an error.
@@ -123,15 +139,24 @@ if [ -n "$MISSING_SCALES" ] && [ "$HAVE_SCALES" = 1 ]; then
   echo "   -> profile_score.R disabled: $MISSING_SCALES not installed"
   HAVE_SCALES=0
 fi
+if [ -n "$MISSING_LOGS" ] && [ "$HAVE_LOGS" = 1 ]; then
+  echo "   -> C1 (raw logs) disabled: $MISSING_LOGS not installed"
+  HAVE_LOGS=0
+fi
 
 # ------------------------------------------------------------------ runners --
 # run <label> <output-to-verify|-> <command...>
+# Several outputs may be verified at once: separate them with spaces in one argument.
 run(){
-  local label="$1" out="$2"; shift 2
+  local label="$1" outs="$2"; shift 2
   printf "   %-44s " "$label"
-  local snap=""
-  if [ "$VERIFY" = 1 ] && [ "$out" != "-" ] && [ -f "$out" ]; then
-    snap="$SNAP/$(echo "$out" | tr '/' '_')"; cp "$out" "$snap"
+  local -a pairs=()
+  local out snap
+  if [ "$VERIFY" = 1 ] && [ "$outs" != "-" ]; then
+    for out in $outs; do
+      [ -f "$out" ] || continue
+      snap="$SNAP/$(echo "$out" | tr '/' '_')"; cp "$out" "$snap"; pairs+=("$snap|$out")
+    done
   fi
   local log="$SNAP/$(echo "$label" | tr ' /' '__').log"
   if ! "$@" >"$log" 2>&1; then
@@ -139,16 +164,21 @@ run(){
     NOTES+=("FAILED: $label — see $log"); sed -n '$p' "$log" | sed 's/^/        /'
     return
   fi
-  if [ -n "$snap" ]; then
+  if [ ${#pairs[@]} -gt 0 ]; then
     # Strip anything that legitimately changes between identical runs before comparing:
     # generation timestamps (not always at line start — leida_* prefixes them) and
     # elapsed-time reports like "(4.4 s)". Everything else is a real difference.
-    local strip='Generated|\([0-9.]+ s\)|^R:? +version|elapsed'
-    if diff -q <(grep -avE "$strip" "$snap") <(grep -avE "$strip" "$out") >/dev/null 2>&1; then
+    local strip='Generated|\([0-9.]+ s\)|^R:? +version|elapsed' p bad=0
+    for p in "${pairs[@]}"; do
+      snap="${p%%|*}"; out="${p#*|}"
+      if ! diff -q <(grep -avE "$strip" "$snap") <(grep -avE "$strip" "$out") >/dev/null 2>&1; then
+        bad=1; NOTES+=("DIFFERS from committed: $out")
+      fi
+    done
+    if [ "$bad" = 0 ]; then
       echo "ok (reproduces)"; PASS=$((PASS+1))
     else
       echo "DIFFERS"; DIFFER=$((DIFFER+1))
-      NOTES+=("DIFFERS from committed: $out")
     fi
   else
     echo "ok"; PASS=$((PASS+1))
@@ -166,6 +196,19 @@ R(){ MINDLOCK_ROOT="$MINDLOCK_ROOT" Rscript "$@"; }
 # 56 IDs from repo/Data/motionQC.csv.
 if [ "$STAGE" = "all" ] || [ "$STAGE" = "behavioural" ]; then
   hr; echo "== STAGE 0  behavioural (no imaging, no clinical data)"
+  # C1 first: everything below reads the CSV it writes. Comparing that CSV with the
+  # committed one is the check that the published raw logs are the analysed ones.
+  if [ "$HAVE_LOGS" = 1 ]; then
+    run "C1_Read_eprime_data.R (raw logs)" repo/Data/BehavioralProcessed.csv \
+        env MINDLOCK_ROOT="$MINDLOCK_ROOT" MINDLOCK_EPRIME="$MINDLOCK_ROOT/repo/Data/eprime" Rscript repo/Rcode/C1_Read_eprime_data.R
+  else
+    skip "C1_Read_eprime_data.R" "repo/Data/eprime/ or rprime absent; starting from the committed CSV"
+  fi
+  # C2's figures are PDFs (compared by existence only, like the figures stage); its
+  # four HTML tables are compared byte for byte.
+  run "C2_Process_and_plot_behavioral_data.R" \
+      "repo/Tables/Table1_Imagery_Ratings.html repo/Tables/Table2_Flanker_RT.html repo/Tables/Table3_Flanker_ACC.html repo/Tables/Table4_Ratings_Relationship.html" \
+      R repo/Rcode/C2_Process_and_plot_behavioral_data.R
   run "make_behav_covariates.R"    group/behav_covariates.csv         R code/make_behav_covariates.R
   run "behavioural_ratings.R"      group/behavioural_ratings.txt      R code/behavioural_ratings.R
   run "behavioural_multilevel.R"   group/behavioural_multilevel.txt   R code/behavioural_multilevel.R

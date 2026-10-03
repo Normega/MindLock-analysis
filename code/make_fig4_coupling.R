@@ -48,7 +48,7 @@ pD_chord <- suppressMessages(
 ## ---- C: change in coupling for every network pair --------------------------------
 # One cell per pair of the seven networks: the five CAREN networks plus the prefrontal
 # subdivisions of DMN and ECN. Fill = Decentered - Analytic (Fisher z); outlined = FDR < .05
-# over the 19 independent pairs; grey = nested pairs (a network with its own subdivision),
+# over the 19 non-nested pairs; grey = nested pairs (a network with its own subdivision),
 # which are excluded from correction. The registered H4 pair is marked.
 ff <- readLines(file.path(ROOT, "group", "connectivity", "full_matrix_mode_effect.txt"))
 rows <- grep("^[A-Za-z_]+:[A-Za-z_]+ +[-+]", ff, value = TRUE)

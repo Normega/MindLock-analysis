@@ -1,0 +1,578 @@
+*** Header Start ***
+VersionPersist: 1
+LevelName: Session
+LevelName: Block
+LevelName: Trial
+LevelName: SubTrial
+LevelName: LogLevel5
+LevelName: LogLevel6
+LevelName: LogLevel7
+LevelName: LogLevel8
+LevelName: LogLevel9
+LevelName: LogLevel10
+Experiment: 2021-07-21_IMAGEN_USBTriggerStartOnly
+SessionDate: REDACTED
+SessionTime: REDACTED
+SessionStartDateTimeUtc: REDACTED
+Subject: 01001
+Session: 01
+DataFile.Basename: 2021-07-21_IMAGEN_USBTriggerStartOnly-01001-01
+RandomSeed: -688801964
+Group: 1
+Display.RefreshRate: 60.001
+*** Header End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: RateProc
+		RateList: 1
+		Running: RateList
+		RateList.Cycle: 1
+		RateList.Sample: 1
+		CurCurs: 4
+		CurLik: L4
+		remaintime: 7500
+		ForOnset.OnsetTime: 188178
+		Forestilling.RESP: 
+		Forestilling_Resp: 3
+		ForOffset.OnsetTime: 195777
+		AffOnset.OnsetTime: 196294
+		Affekt.RESP: 
+		Affekt_Resp: 1
+		AffOffset.OnsetTime: 203903
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 1
+		Target: <-
+		Flankers: <-<-
+		Cond: Cong
+		Correct: d
+		Jit: 2
+		JitDur: 600
+		Running: FlankerList
+		FlankerList.Cycle: 1
+		FlankerList.Sample: 1
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 207627
+		TrialDisp.OnsetTime: 207645
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 3017
+		TrialDisp.RESP: d
+		TrialOffset.OnsetTime: 210662
+		BlankDur: 1765
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 3
+		Target: <-
+		Flankers: ->->
+		Cond: Incong
+		Correct: d
+		Jit: 3
+		JitDur: 1000
+		Running: FlankerList
+		FlankerList.Cycle: 1
+		FlankerList.Sample: 2
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 214544
+		TrialDisp.OnsetTime: 214561
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 2773
+		TrialDisp.RESP: d
+		TrialOffset.OnsetTime: 217334
+		BlankDur: 2010
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 2
+		Target: ->
+		Flankers: ->->
+		Cond: Cong
+		Correct: c
+		Jit: 1
+		JitDur: 400
+		Running: FlankerList
+		FlankerList.Cycle: 1
+		FlankerList.Sample: 3
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 220860
+		TrialDisp.OnsetTime: 220878
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 1184
+		TrialDisp.RESP: c
+		TrialOffset.OnsetTime: 222062
+		BlankDur: 3598
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 4
+		Target: ->
+		Flankers: <-<-
+		Cond: Incong
+		Correct: c
+		Jit: 4
+		JitDur: 1200
+		Running: FlankerList
+		FlankerList.Cycle: 1
+		FlankerList.Sample: 4
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 227977
+		TrialDisp.OnsetTime: 227994
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 1116
+		TrialDisp.RESP: c
+		TrialOffset.OnsetTime: 229110
+		BlankDur: 3667
+		*** LogFrame End ***
+	Level: 2
+	*** LogFrame Start ***
+	TrialList: 1
+	Procedure: TrialProc
+	Symbx: N
+	Frame: Vurderende
+	RunList: 1
+	Symb1: N
+	RunList.Cycle: 2
+	RunList.Sample: 1
+	Running: RunList
+	GenOnset.OnsetTime: 124086
+	RateLength: 7500
+	StartTrialFix.OnsetTime: 124130
+	GenerationStart.OnsetTime: 125130
+	GenerationStart.OffsetTime: 137702
+	GenerationStart.RT: 12572
+	MaintTime: 47428
+	GenerationCont.OnsetTime: 137713
+	FlankSep.OnsetTime: 203928
+	TrialEnd.OnsetTime: 232794
+	*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: RateProc
+		RateList: 1
+		Running: RateList
+		RateList.Cycle: 2
+		RateList.Sample: 2
+		CurCurs: 4
+		CurLik: L4
+		remaintime: 7500
+		ForOnset.OnsetTime: 296858
+		Forestilling.RESP: 
+		Forestilling_Resp: 5
+		ForOffset.OnsetTime: 304461
+		AffOnset.OnsetTime: 304975
+		Affekt.RESP: 
+		Affekt_Resp: 5
+		AffOffset.OnsetTime: 312585
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 1
+		Target: <-
+		Flankers: <-<-
+		Cond: Cong
+		Correct: d
+		Jit: 3
+		JitDur: 1000
+		Running: FlankerList
+		FlankerList.Cycle: 2
+		FlankerList.Sample: 5
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 316708
+		TrialDisp.OnsetTime: 316725
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 1113
+		TrialDisp.RESP: d
+		TrialOffset.OnsetTime: 317838
+		BlankDur: 3670
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 3
+		Target: <-
+		Flankers: ->->
+		Cond: Incong
+		Correct: d
+		Jit: 2
+		JitDur: 600
+		Running: FlankerList
+		FlankerList.Cycle: 2
+		FlankerList.Sample: 6
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 323224
+		TrialDisp.OnsetTime: 323242
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 2604
+		TrialDisp.RESP: d
+		TrialOffset.OnsetTime: 325846
+		BlankDur: 2178
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 2
+		Target: ->
+		Flankers: ->->
+		Cond: Cong
+		Correct: c
+		Jit: 1
+		JitDur: 400
+		Running: FlankerList
+		FlankerList.Cycle: 2
+		FlankerList.Sample: 7
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 329541
+		TrialDisp.OnsetTime: 329558
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 1024
+		TrialDisp.RESP: c
+		TrialOffset.OnsetTime: 330582
+		BlankDur: 3759
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 4
+		Target: ->
+		Flankers: <-<-
+		Cond: Incong
+		Correct: c
+		Jit: 4
+		JitDur: 1200
+		Running: FlankerList
+		FlankerList.Cycle: 2
+		FlankerList.Sample: 8
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 336657
+		TrialDisp.OnsetTime: 336675
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 1611
+		TrialDisp.RESP: c
+		TrialOffset.OnsetTime: 338286
+		BlankDur: 3171
+		*** LogFrame End ***
+	Level: 2
+	*** LogFrame Start ***
+	TrialList: 1
+	Procedure: TrialProc
+	Symbx: N
+	Frame: Vurderende
+	RunList: 2
+	Symb1: S
+	RunList.Cycle: 2
+	RunList.Sample: 2
+	Running: RunList
+	GenOnset.OnsetTime: 232795
+	RateLength: 7500
+	StartTrialFix.OnsetTime: 232811
+	GenerationStart.OnsetTime: 233811
+	GenerationStart.OffsetTime: 247054
+	GenerationStart.RT: 13243
+	MaintTime: 46757
+	GenerationCont.OnsetTime: 247077
+	FlankSep.OnsetTime: 312609
+	TrialEnd.OnsetTime: 341478
+	*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: RateProc
+		RateList: 1
+		Running: RateList
+		RateList.Cycle: 3
+		RateList.Sample: 3
+		CurCurs: 4
+		CurLik: L4
+		remaintime: 7500
+		ForOnset.OnsetTime: 405539
+		Forestilling.RESP: 
+		Forestilling_Resp: 5
+		ForOffset.OnsetTime: 413138
+		AffOnset.OnsetTime: 413655
+		Affekt.RESP: 
+		Affekt_Resp: 2
+		AffOffset.OnsetTime: 421260
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 2
+		Target: ->
+		Flankers: ->->
+		Cond: Cong
+		Correct: c
+		Jit: 2
+		JitDur: 600
+		Running: FlankerList
+		FlankerList.Cycle: 3
+		FlankerList.Sample: 9
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 424971
+		TrialDisp.OnsetTime: 424989
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 1209
+		TrialDisp.RESP: c
+		TrialOffset.OnsetTime: 426198
+		BlankDur: 3573
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 3
+		Target: <-
+		Flankers: ->->
+		Cond: Incong
+		Correct: d
+		Jit: 4
+		JitDur: 1200
+		Running: FlankerList
+		FlankerList.Cycle: 3
+		FlankerList.Sample: 10
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 432088
+		TrialDisp.OnsetTime: 432105
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 1165
+		TrialDisp.RESP: d
+		TrialOffset.OnsetTime: 433270
+		BlankDur: 3618
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 1
+		Target: <-
+		Flankers: <-<-
+		Cond: Cong
+		Correct: d
+		Jit: 1
+		JitDur: 400
+		Running: FlankerList
+		FlankerList.Cycle: 3
+		FlankerList.Sample: 11
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 438404
+		TrialDisp.OnsetTime: 438422
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 936
+		TrialDisp.RESP: d
+		TrialOffset.OnsetTime: 439358
+		BlankDur: 3846
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 4
+		Target: ->
+		Flankers: <-<-
+		Cond: Incong
+		Correct: c
+		Jit: 3
+		JitDur: 1000
+		Running: FlankerList
+		FlankerList.Cycle: 3
+		FlankerList.Sample: 12
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 445321
+		TrialDisp.OnsetTime: 445338
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 1204
+		TrialDisp.RESP: c
+		TrialOffset.OnsetTime: 446542
+		BlankDur: 3579
+		*** LogFrame End ***
+	Level: 2
+	*** LogFrame Start ***
+	TrialList: 2
+	Procedure: TrialProc
+	Symbx: S
+	Frame: Fornemmende
+	RunList: 1
+	Symb1: N
+	RunList.Cycle: 3
+	RunList.Sample: 3
+	Running: RunList
+	GenOnset.OnsetTime: 341479
+	RateLength: 7500
+	StartTrialFix.OnsetTime: 341491
+	GenerationStart.OnsetTime: 342491
+	GenerationStart.OffsetTime: 355590
+	GenerationStart.RT: 13099
+	MaintTime: 46901
+	GenerationCont.OnsetTime: 355608
+	FlankSep.OnsetTime: 421272
+	TrialEnd.OnsetTime: 450133
+	*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: RateProc
+		RateList: 1
+		Running: RateList
+		RateList.Cycle: 4
+		RateList.Sample: 4
+		CurCurs: 4
+		CurLik: L4
+		remaintime: 7500
+		ForOnset.OnsetTime: 514219
+		Forestilling.RESP: 
+		Forestilling_Resp: 5
+		ForOffset.OnsetTime: 521815
+		AffOnset.OnsetTime: 522335
+		Affekt.RESP: 
+		Affekt_Resp: 6
+		AffOffset.OnsetTime: 529938
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 3
+		Target: <-
+		Flankers: ->->
+		Cond: Incong
+		Correct: d
+		Jit: 1
+		JitDur: 400
+		Running: FlankerList
+		FlankerList.Cycle: 4
+		FlankerList.Sample: 13
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 533452
+		TrialDisp.OnsetTime: 533469
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 1521
+		TrialDisp.RESP: d
+		TrialOffset.OnsetTime: 534990
+		BlankDur: 3262
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 1
+		Target: <-
+		Flankers: <-<-
+		Cond: Cong
+		Correct: d
+		Jit: 4
+		JitDur: 1200
+		Running: FlankerList
+		FlankerList.Cycle: 4
+		FlankerList.Sample: 14
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 540568
+		TrialDisp.OnsetTime: 540586
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 788
+		TrialDisp.RESP: d
+		TrialOffset.OnsetTime: 541374
+		BlankDur: 3994
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 4
+		Target: ->
+		Flankers: <-<-
+		Cond: Incong
+		Correct: c
+		Jit: 3
+		JitDur: 1000
+		Running: FlankerList
+		FlankerList.Cycle: 4
+		FlankerList.Sample: 15
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 547485
+		TrialDisp.OnsetTime: 547502
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 1464
+		TrialDisp.RESP: c
+		TrialOffset.OnsetTime: 548966
+		BlankDur: 3319
+		*** LogFrame End ***
+		Level: 3
+		*** LogFrame Start ***
+		Procedure: FlankerProc
+		FlankerList: 2
+		Target: ->
+		Flankers: ->->
+		Cond: Cong
+		Correct: c
+		Jit: 2
+		JitDur: 600
+		Running: FlankerList
+		FlankerList.Cycle: 4
+		FlankerList.Sample: 16
+		FlankDisp.RT: 0
+		FlankDisp.RESP: 
+		TrialOnset.OnsetTime: 554001
+		TrialDisp.OnsetTime: 554019
+		TrialDisp.ACC: 1
+		TrialDisp.RT: 1059
+		TrialDisp.RESP: c
+		TrialOffset.OnsetTime: 555078
+		BlankDur: 3723
+		*** LogFrame End ***
+	Level: 2
+	*** LogFrame Start ***
+	TrialList: 2
+	Procedure: TrialProc
+	Symbx: S
+	Frame: Fornemmende
+	RunList: 2
+	Symb1: S
+	RunList.Cycle: 3
+	RunList.Sample: 4
+	Running: RunList
+	GenOnset.OnsetTime: 450134
+	RateLength: 7500
+	StartTrialFix.OnsetTime: 450155
+	GenerationStart.OnsetTime: 451155
+	GenerationStart.OffsetTime: 460046
+	GenerationStart.RT: 8891
+	MaintTime: 51109
+	GenerationCont.OnsetTime: 460071
+	FlankSep.OnsetTime: 529953
+	TrialEnd.OnsetTime: 558807
+	*** LogFrame End ***
+Level: 1
+*** LogFrame Start ***
+Experiment: 2021-07-21_IMAGEN_USBTriggerStartOnly
+SessionDate: REDACTED
+SessionTime: REDACTED
+SessionStartDateTimeUtc: REDACTED
+Subject: 01001
+Session: 01
+DataFile.Basename: 2021-07-21_IMAGEN_USBTriggerStartOnly-01001-01
+RandomSeed: -688801964
+Group: 1
+Display.RefreshRate: 60.001
+Clock.Information: REDACTED
+StudioVersion: 2.0.10.252
+RuntimeVersion: 2.0.10.356
+RuntimeVersionExpected: 2.0.10.356
+RuntimeCapabilities: Professional
+ExperimentVersion: 1.0.0.403
+Intro.OnsetTime: 57366
+StartExp.OnsetTime: 57369
+StartExp.OffsetTime: 124086
+EndDisp.OnsetTime: 558819
+*** LogFrame End ***

@@ -4,8 +4,7 @@ Analysis code and the reproducible portion of the data for the MindLock study: a
 task-fMRI experiment in which 56 adults with a history of recurrent suicidal depression held
 personal suicidal and neutral images under an analytic and a decentered stance.
 
-**Preregistration (OSF):** <https://osf.io/xctf6/overview> ·
-anonymised view for peer review:
+**Preregistration (OSF), anonymised view:**
 <https://osf.io/xctf6/overview?view_only=19877b5c905c4e18952ac76e5cb3b049>
 
 The preregistration is the only part of the project held on OSF. Everything else — code,
@@ -25,13 +24,18 @@ and it is stated here so that nobody discovers it by hitting an error.
 
 | | |
 |---|---|
+| **Starts from** | The raw E-Prime task logs, one per run (`repo/Data/eprime/`, 221 runs, 56 participants) |
+| **Rebuilds** | `repo/Data/BehavioralProcessed.csv`, the trial-level table every behavioural analysis reads |
 | **Analyses** | Block-level distress and vividness ratings (2 × 2), the multilevel models of those ratings and of the trial-level flanker task, and the per-participant behavioural covariates |
-| **Figure** | Figure 1 (behavioural) |
-| **Data used** | `repo/Data/BehavioralProcessed.csv`, `repo/Data/motionQC.csv` |
+| **Figures and tables** | Figure 1, and the behavioural figures and tables in `repo/Figures/` and `repo/Tables/` |
 | **Command** | `bash code/reproduce_R.sh --stage behavioural` |
 
 The driver regenerates each output and then **diffs it against the committed one**, so a
-divergence is reported as `DIFFERS` rather than passing silently.
+divergence is reported as `DIFFERS` rather than passing silently. The first step parses
+the logs and compares the result with the committed `BehavioralProcessed.csv`, so the
+published logs are checked to be the ones analysed.
+
+The task program itself is in `repo/Task/` (E-Prime 2; opens in E-Studio).
 
 ### Requires controlled-access data
 
@@ -57,8 +61,7 @@ can be checked without holding the data.
 ## Quick start
 
 ```bash
-git clone https://github.com/Normega/MindLock-analysis.git
-cd MindLock-analysis
+# from the root of a copy of this repository
 export MINDLOCK_ROOT="$PWD"
 
 bash code/reproduce_R.sh --check              # preflight: reports what is present
@@ -66,7 +69,7 @@ bash code/reproduce_R.sh --stage behavioural  # the reproducible path
 ```
 
 `MINDLOCK_ROOT` must point at the repository root. The scripts default to the path of the
-original analysis machine (`/media/normega/BigStore/Mindlock`), so set it explicitly.
+original analysis machine, so set it explicitly.
 
 ### Reference environment
 
@@ -75,9 +78,11 @@ R packages are installed as system `.deb` packages from the
 see [`code/setup_R.sh`](code/setup_R.sh). There is no `renv` lockfile, because `renv`
 conflicts with that approach.
 
-**Verified 2026-09-25** on R 4.6.1 (2026-06-24), Linux: `--stage behavioural` in a fresh
-clone of this repository, ok 4 / differs 0 / failed 0. Figure 1 is regenerated but not
-byte-compared, because font rendering varies between machines.
+**Verified 2026-10-02** on R 4.6.1 (2026-06-24), Linux: `--stage behavioural` in a clean
+copy of this repository, ok 6 / differs 0 / failed 0, starting from the raw logs.
+`BehavioralProcessed.csv` and the four tables in `repo/Tables/` regenerate byte-identically.
+Figure 1 and the PDFs in `repo/Figures/` are regenerated but not byte-compared, because
+font rendering and embedded timestamps vary between machines.
 
 Package versions on R 4.6.1 (2026-06-24), Linux, as of 2026-08-18:
 
@@ -91,6 +96,12 @@ Package versions on R 4.6.1 (2026-06-24), Linux, as of 2026-08-18:
 | ggplot2 | 4.0.3 | | readxl | 1.5.0 |
 | cowplot | 1.2.0 | | ggrepel | 0.9.8 |
 | ggforce | 0.5.0 | | ggpubr | 1.0.0 |
+| rprime | 0.1.3 | | tidyverse | 2.0.0 |
+| wrapr | 2.1.0 | | | |
+
+Parsing the raw logs (`repo/Rcode/C1_Read_eprime_data.R`) also needs `rprime`, `tidyverse`
+and `wrapr`. Without them, `--stage behavioural` starts from the committed
+`BehavioralProcessed.csv` and says so.
 
 `psych` and `readxl` are needed only by `code/profile_score.R`, which rebuilds the
 preregistered composite from the controlled-access questionnaire workbooks. Their absence
@@ -119,6 +130,14 @@ state measures, carrying no trait clinical scores, no demographics and no free t
 `repo/Data/motionQC.csv` holds derived head-motion summaries, and is also the public record of
 the analysis sample.
 
+The raw task logs in `repo/Data/eprime/` hold the same measures at their source, and are
+included on the same grounds. They contain no demographics and no free text; the subject
+number in each is the same pseudonym used throughout. One field was removed: the session
+date and clock time, an indirect identifier for a known clinical cohort, are replaced with
+`REDACTED` by `code/scrub_eprime_logs.R`. Nothing the analysis reads was changed. E-Prime's
+binary `.edat2` files and its timing-audit reports are not included, because both record
+the session date.
+
 ---
 
 ## Requesting the controlled data
@@ -126,14 +145,14 @@ the analysis sample.
 The imaging derivatives and the clinical measures are available to researchers on request,
 under a data-sharing agreement.
 
-- **Contact:** `norman@radlab.zone`
+- **Contact:** the corresponding author; contact details are in the article.
 - **Please state:** who you are and your affiliation, the analysis you intend to run, where
   the data would be held and for how long, and your own institution's ethics approval or a
   statement of why one is not required.
 
-**Terms.** The protocol was approved by the Regional Committee for Medical and Health
-Research Ethics South-East Norway (IRB00001871), and a Data Protection Impact Assessment was
-endorsed by the Norwegian Centre for Research Data. Release is governed by those approvals:
+**Terms.** The protocol was approved by a regional committee for medical and health research
+ethics, and a Data Protection Impact Assessment was endorsed by the national research-data
+authority (names withheld during peer review). Release is governed by those approvals:
 recipients agree not to attempt re-identification, not to redistribute, and to hold the data
 within the European Economic Area or under equivalent safeguards.
 
@@ -146,7 +165,13 @@ told why.
 
 ```
 code/                 every analysis script — R, shell and Python, imaging included
-repo/Data/            the two publishable data files
+repo/Data/            the trial-level behavioural table and the head-motion summaries
+repo/Data/eprime/     the raw E-Prime task logs, one per run, session dates redacted
+repo/Rcode/           the behavioural pipeline: log parsing (C1), behavioural figures
+                      and tables (C2), head-motion QC from fMRIPrep confounds (C5)
+repo/Figures/         behavioural figures (C2)
+repo/Tables/          behavioural tables (C2)
+repo/Task/            the E-Prime task program
 figures/              rendered figures
 group/                aggregate results (.txt): means, SDs, test statistics
 ```
@@ -158,9 +183,9 @@ Two conventions in `code/` are worth knowing, because both exist to stop numbers
 2. **Regenerated output is diffed against committed output.** That is what
    `reproduce_R.sh` does, and it is the only reason drift is detectable at all.
 
-This repository is a curated snapshot of a private working repository, refreshed by
-`code/sync_public.sh` from an explicit allowlist. It has no history in common with the
-private one.
+This repository is a curated snapshot of a private working repository, refreshed from an
+explicit allowlist and screened before each release for design matrices, imaging volumes,
+per-participant clinical values and unredacted session dates.
 
 ---
 
@@ -175,4 +200,5 @@ by either licence and are available only as described above.
 ## Citation
 
 The manuscript is in preparation; this section will carry the citation on publication.
-Until then, please cite the preregistration: <https://osf.io/xctf6>.
+Until then, please cite the preregistration:
+<https://osf.io/xctf6/overview?view_only=19877b5c905c4e18952ac76e5cb3b049>.

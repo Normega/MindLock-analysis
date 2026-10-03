@@ -105,7 +105,7 @@ panel <- function(d, v, title, ylab, ylim, brk) {
           plot.title = element_text(face = "bold", size = 11, colour = INK))
 }
 lab <- function(S) sprintf(
-  "content  %+.2f  (d_z %+.2f, %s)\nframe    %+.2f  (d_z %+.2f, %s)\ninteraction %+.2f  (%s)",
+  "content  %+.2f  (d_z %+.2f, %s)\nmode     %+.2f  (d_z %+.2f, %s)\ninteraction %+.2f  (%s)",
   S$content$m, S$content$dz, fp(S$content$p),
   S$frame$m,   S$frame$dz,   fp(S$frame$p),
   S$inter$m,   fp(S$inter$p))
@@ -211,7 +211,7 @@ pD <- ggplot(FLcc, aes(Content, cen, colour = Mode)) +
   # They agree on Suicide (+48 drawn, +52 modelled) and both round to zero on Neutral.
   annotate("text", x = 0.44, y = 250, hjust = 0, vjust = 1, size = 2.6,
            colour = INK2, lineheight = 1.25, label = sprintf(
-             "multilevel estimates\nNeutral    %+.0f ms  (%s)\nSuicide    %+.0f ms  (%s)\ninteraction  %s",
+             "analytic - decentered\n(multilevel estimates)\nafter neutral    %+.0f ms  (%s)\nafter suicidal   %+.0f ms  (%s)\ninteraction  %s",
              ct$estimate[ct$cont2 == "Neutral"], fp(ct$p.value[ct$cont2 == "Neutral"]),
              ct$estimate[ct$cont2 == "Suicide"], fp(ct$p.value[ct$cont2 == "Suicide"]),
              fp(pD_ix))) +
