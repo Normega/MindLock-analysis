@@ -2,7 +2,7 @@
 
 Analysis code and the reproducible portion of the data for the MindLock study: a preregistered
 task-fMRI experiment in which 56 adults with a history of recurrent suicidal depression held
-personal suicidal and neutral images under an analytic and a decentered stance.
+personal suicidal and neutral images under an analytic and a decentered mode.
 
 **Preregistration (OSF), anonymised view:**
 <https://osf.io/xctf6/overview?view_only=19877b5c905c4e18952ac76e5cb3b049>
@@ -83,6 +83,10 @@ copy of this repository, ok 6 / differs 0 / failed 0, starting from the raw logs
 `BehavioralProcessed.csv` and the four tables in `repo/Tables/` regenerate byte-identically.
 Figure 1 and the PDFs in `repo/Figures/` are regenerated but not byte-compared, because
 font rendering and embedded timestamps vary between machines.
+
+**Verified 2026-10-08** on Windows, R 4.5.2 (2025-10-31): `--stage behavioural` in a fresh
+clone of this repository, ok 6 / differs 0 / failed 0, with `BehavioralProcessed.csv` again
+rebuilt byte-identically from the raw logs.
 
 Package versions on R 4.6.1 (2026-06-24), Linux, as of 2026-08-18:
 

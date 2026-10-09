@@ -135,7 +135,9 @@ cat(sprintf("  mean generation %.2f s, mean maintenance %.3f s, n = %d\n\n",
             mean(fread(BEH)[trial_type == "Maintainance"]$duration), nrow(GP)))
 eff <- list(
   "content (Suicide - Neutral)" = (GP$Dec_S + GP$Anal_S)/2 - (GP$Dec_N + GP$Anal_N)/2,
-  "frame (Analytic - Decentered)" = (GP$Anal_S + GP$Anal_N)/2 - (GP$Dec_S + GP$Dec_N)/2)
+  "frame (Analytic - Decentered)" = (GP$Anal_S + GP$Anal_N)/2 - (GP$Dec_S + GP$Dec_N)/2,
+  # The only latency term that could bias H2: a content difference that differs by mode.
+  "frame x content (H2 direction)" = (GP$Anal_S - GP$Anal_N) - (GP$Dec_S - GP$Dec_N))
 for (nm in names(eff)) {
   ct <- t.test(eff[[nm]])
   cat(sprintf("  %-30s %+.2f s  95%% CI [%+.2f, %+.2f]  t(%d) = %+.2f  p = %.4f\n",
@@ -146,5 +148,10 @@ cat("\n  Suicidal images took longer to form than neutral ones, and analytic ima
 cat("  decentered ones. Neither difference can be removed from the corresponding main effect,\n")
 cat("  which is why the maintenance epoch is the primary parameterisation and why the mode x\n")
 cat("  content INTERACTION rather than either main effect carries the interpretive weight.\n")
+ix <- t.test(eff[["frame x content (H2 direction)"]])
+cat(sprintf("  The interaction itself is %+.2f s (p = %.3f): %s\n", mean(eff[["frame x content (H2 direction)"]]),
+            ix$p.value, if (ix$p.value < .05) "latency differs by content differently in each mode"
+            else "no detectable difference in the content effect on latency between modes"))
+cat("  Cell means (s):", paste(sprintf("%s %.2f", names(GP)[-1], colMeans(GP[, -1])), collapse = ", "), "\n")
 sink(); close(con)
 cat("\nwrote", OUT, "\n")
