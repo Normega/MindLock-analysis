@@ -1,6 +1,6 @@
 Table 1 — participant characteristics, analysed imaging sample
 Aggregate statistics only; baseline_combined.xlsx is controlled-access and is not
-distributed. Generated: 2026-09-04 18:31:47 
+distributed. Generated: 2026-12-18 14:06:57 
 
 analysed sample: 53 of 73 baseline completers matched
 
@@ -35,7 +35,7 @@ NOTE: 7 depressive-episode counts of 40/99 ('too many to individuate')
   6 Deliberately self-harmed         0.04 (0.20)   max 1   n = 51
 
 === SYMPTOM SEVERITY (scored scales) ===
-  PHQ                                14.6 (3.9)   range 9-24   n = 53
+  PHQ                                5.6 (3.9)   range 0-15   n = 53
   BeckWorst                          20.9 (7.0)   range 6-35   n = 53
   SUIS                               44.7 (7.7)   range 26-59   n = 53
   RRS_brooding                       13.5 (3.6)   range 5-20   n = 53
