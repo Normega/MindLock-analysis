@@ -191,6 +191,9 @@ if (file.exists(sc)) {
   for (v in c("PHQ", "BeckWorst", "SUIS", "RRS_brooding", "RRS_reflection", "ffmq_total")) {
     if (!v %in% names(B)) next
     x <- suppressWarnings(as.numeric(B[[v]])); x <- x[is.finite(x)]
+    # PHQ-9 items are stored 1-4 in baseline_combined.xlsx; the standard scoring is
+    # 0-3 per item (total 0-27), so subtract 9 from the item sum (2026-12-18).
+    if (v == "PHQ") x <- x - 9
     cat(sprintf("  %-34s %.1f (%.1f)   range %.0f-%.0f   n = %d\n",
                 v, mean(x), sd(x), min(x), max(x), length(x)))
   }
