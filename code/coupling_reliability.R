@@ -39,7 +39,7 @@
 # Writes: group/coupling_reliability.txt
 suppressPackageStartupMessages({ library(data.table) })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 SRC  <- file.path(ROOT, "group", "connectivity", "connectivity_per_run.csv")
 DSN  <- file.path(ROOT, "group", "A", "X_H4conn_on_H2")
 OUT  <- file.path(ROOT, "group", "coupling_reliability.txt")

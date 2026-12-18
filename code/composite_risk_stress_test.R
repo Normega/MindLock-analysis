@@ -31,7 +31,7 @@
 # Writes: group/composite_risk_stress_test.txt
 # =============================================================================
 suppressPackageStartupMessages({ library(data.table) })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 BEH  <- file.path(ROOT, "repo", "Data", "BehavioralProcessed.csv")
 SCAL <- file.path(ROOT, "repo", "Data", "scalesWithComposite.csv")
 OUT  <- file.path(ROOT, "group", "composite_risk_stress_test.txt")

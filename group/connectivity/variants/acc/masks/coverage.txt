@@ -19,4 +19,4 @@ Pair overlap (should be ~0 — networks must be disjoint for a between-network r
   SMN:SAL: 0 shared voxels
   VIS:SAL: 0 shared voxels
 
-masks in /media/normega/BigStore/Mindlock/group/connectivity/masks
+masks in /path/to/MindLock/group/connectivity/masks

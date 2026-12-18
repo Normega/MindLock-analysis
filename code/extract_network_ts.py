@@ -24,7 +24,7 @@ import argparse, os, sys, glob, re
 import numpy as np, nibabel as nib
 from scipy.signal import butter, filtfilt, detrend
 
-ROOT = os.environ.get("MINDLOCK_ROOT", "/media/normega/BigStore/Mindlock")
+ROOT = os.environ.get("MINDLOCK_ROOT", "/path/to/MindLock")
 MASKDIR = f"{ROOT}/group/connectivity/masks"
 NETS = ["SAL", "ECN", "SMN", "DMN", "VIS", "DMN_pfc", "ECN_pfc"]
 TR = 0.8

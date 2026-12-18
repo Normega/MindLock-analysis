@@ -30,7 +30,7 @@ suppressPackageStartupMessages({
   library(lmerTest)
 })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 CONN <- file.path(ROOT, "group", "connectivity")
 INFILE <- file.path(CONN, "connectivity_long.csv")
 

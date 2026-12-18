@@ -27,7 +27,7 @@
 # =============================================================================
 
 analysis_sample <- function(ROOT = Sys.getenv("MINDLOCK_ROOT",
-                                              unset = "/media/normega/BigStore/Mindlock")) {
+                                              unset = "/path/to/MindLock")) {
   keep <- file.path(ROOT, "group", "A", "H1_SuiVsNeu", "design.keep")
   if (file.exists(keep)) return(readLines(keep))
 

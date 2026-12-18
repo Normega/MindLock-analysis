@@ -29,7 +29,7 @@
 # Writes: group/manipulation_check.txt
 # =============================================================================
 suppressPackageStartupMessages({ library(data.table); library(readxl) })
-ROOT   <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT   <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 SCALED <- Sys.getenv("SCALEDATA", unset = file.path(ROOT, "ScaleData"))
 PS     <- file.path(SCALED, "postscan.xlsx")
 BEH    <- file.path(ROOT, "repo", "Data", "BehavioralProcessed.csv")

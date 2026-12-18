@@ -2,7 +2,7 @@
 # Central config for the MindLock FSL pipeline on native Linux.
 # Set MINDLOCK_ROOT to the directory that contains: fmriprep/  FSL/  fsl_results/  code/
 # Every pipeline script sources this file.
-MINDLOCK_ROOT="${MINDLOCK_ROOT:-/media/normega/BigStore/Mindlock}"
+MINDLOCK_ROOT="${MINDLOCK_ROOT:-/path/to/MindLock}"
 
 FP="$MINDLOCK_ROOT/fmriprep"
 EVROOT="$MINDLOCK_ROOT/FSL/evs"

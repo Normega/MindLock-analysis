@@ -12,9 +12,9 @@
 # NPROC=10 per the RAM ceiling on this box. First level is idempotent, so only sub-093's
 # four runs are newly fitted per model; FE and group re-run in full.
 set -uo pipefail
-cd /media/normega/BigStore/Mindlock
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
-export MINDLOCK_REPO=/media/normega/BigStore/Mindlock/repo
+cd /path/to/MindLock
+export MINDLOCK_ROOT=/path/to/MindLock
+export MINDLOCK_REPO=/path/to/MindLock/repo
 for M in B C; do
   echo "##### run_model_bc.sh $M  $(date '+%F %T')"
   bash code/run_model_bc.sh "$M" 10 2>&1 || { echo "##### FAILED: run_model_bc.sh $M"; continue; }

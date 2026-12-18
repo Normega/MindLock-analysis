@@ -33,7 +33,7 @@ suppressPackageStartupMessages({
   library(RNifti); library(ggplot2); library(data.table)
 })
 
-source(file.path(Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock"),
+source(file.path(Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock"),
                  "code", "palette.R"))
 
 ## ---- ramps ------------------------------------------------------------------

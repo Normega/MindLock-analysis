@@ -29,7 +29,7 @@
 
 suppressPackageStartupMessages({ library(data.table) })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 IN   <- file.path(ROOT, "group", "connectivity", "connectivity_long.csv")
 OUT  <- file.path(ROOT, "group", "H4conn_covariate.csv")
 

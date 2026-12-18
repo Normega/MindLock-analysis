@@ -29,7 +29,7 @@
 # Writes: group/leida/family_occupancy.txt
 # =============================================================================
 suppressPackageStartupMessages({ library(data.table); library(lmerTest) })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 OUTD <- file.path(ROOT, "group", "leida")
 con <- file(file.path(OUTD, "family_occupancy.txt"), "w"); sink(con, split = TRUE)
 

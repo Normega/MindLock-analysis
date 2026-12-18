@@ -10,8 +10,8 @@
 #
 # Prior outputs archived at connectivity_n55_20260824/ and leida_n55_20260824/.
 set -uo pipefail
-cd /media/normega/BigStore/Mindlock
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
+cd /path/to/MindLock
+export MINDLOCK_ROOT=/path/to/MindLock
 export FSLDIR="$HOME/fsl"; . "$FSLDIR/etc/fslconf/fsl.sh" 2>/dev/null
 export PATH="$FSLDIR/share/fsl/bin:$PATH"
 echo "##### extract_network_ts.py (task, all subjects, --force)  $(date '+%F %T')"

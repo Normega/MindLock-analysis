@@ -17,9 +17,9 @@
 # are not main-text figures under the current numbering but are referenced elsewhere.
 # Figure4_rumination.png and Figure5_reliability.png are leftovers from an older numbering.
 set -uo pipefail
-cd /media/normega/BigStore/Mindlock
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
-export MINDLOCK_REPO=/media/normega/BigStore/Mindlock/repo
+cd /path/to/MindLock
+export MINDLOCK_ROOT=/path/to/MindLock
+export MINDLOCK_REPO=/path/to/MindLock/repo
 run() { # <label> <png> <cmd...>
   local lab="$1" png="$2"; shift 2
   local before=0; [ -f "$png" ] && before=$(stat -c %Y "$png")

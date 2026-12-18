@@ -27,7 +27,7 @@ options(readr.show_col_types = FALSE)
 # Paths. MINDLOCK_ROOT has the SAME meaning as in code/config.sh: the analysis
 # root containing fmriprep/, FSL/, fsl_results/ and the repo/ subtree. On the
 # Linux box that single variable is enough:
-#   export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
+#   export MINDLOCK_ROOT=/path/to/MindLock
 # On Windows the repository and the imaging drive are different volumes, so
 # override the two independently:
 #   MINDLOCK_REPO="I:/Shared drives/MindLock/repo2/repo"

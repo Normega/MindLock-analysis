@@ -30,7 +30,7 @@
 # Writes: group/roi_covariate_modelB.txt   (aggregate statistics only)
 suppressPackageStartupMessages({ library(RNifti); library(data.table) })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 RES  <- file.path(ROOT, "fsl_results_modelB", "A")
 ROI  <- file.path(ROOT, "group", "roi")
 OUT  <- file.path(ROOT, "group", "roi_covariate_modelB.txt")

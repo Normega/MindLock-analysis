@@ -9,9 +9,9 @@
 #                                  decision; regenerating shifts the risk covariate and
 #                                  forces H3_risk_* to re-run.
 set -uo pipefail
-cd /media/normega/BigStore/Mindlock
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
-export MINDLOCK_REPO=/media/normega/BigStore/Mindlock/repo
+cd /path/to/MindLock
+export MINDLOCK_ROOT=/path/to/MindLock
+export MINDLOCK_REPO=/path/to/MindLock/repo
 LOGERR=FSL/logs/rerun_n56_tables.err
 : > "$LOGERR"
 for V in A B; do

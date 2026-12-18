@@ -10,7 +10,7 @@ corrp_thr <- function(nperm = 5000, p = NULL) {
   if (is.null(p)) {
     p <- Sys.getenv("PFWE_TAIL")
     if (!nzchar(p)) {
-      root <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+      root <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
       cfg  <- readLines(file.path(root, "code", "config.sh"))
       p    <- sub('^PFWE_TAIL="\\$\\{PFWE_TAIL:-([0-9.]+)\\}".*$', "\\1",
                   grep("^PFWE_TAIL=", cfg, value = TRUE)[1])

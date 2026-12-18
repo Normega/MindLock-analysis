@@ -20,7 +20,7 @@ Writes: group/connectivity/aal90_tfnbs.txt
 import os, glob, re, sys
 import numpy as np
 
-ROOT = os.environ.get("MINDLOCK_ROOT", "/media/normega/BigStore/Mindlock")
+ROOT = os.environ.get("MINDLOCK_ROOT", "/path/to/MindLock")
 TR, SHIFT, MIN_TR, MIN_TOTAL, NP = 0.8, 5.0, 20, 100, 90
 NPERM = int(os.environ.get("NPERM", "2000"))
 E, H, NSTEP = 0.5, 3.0, 40

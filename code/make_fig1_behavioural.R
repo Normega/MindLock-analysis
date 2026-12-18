@@ -35,7 +35,7 @@
 suppressPackageStartupMessages({
   library(data.table); library(ggplot2); library(cowplot); library(lme4); library(lmerTest)
 })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 source(file.path(ROOT, "code", "palette.R"))
 LC <- lmerControl(optimizer = "bobyqa", optCtrl = list(maxfun = 4e5))
 

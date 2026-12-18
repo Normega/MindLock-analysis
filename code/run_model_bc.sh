@@ -27,7 +27,7 @@ set -uo pipefail
 M="${1:?usage: run_model_bc.sh <B|C> [NPROC]}"
 NPROC="${2:-10}"                     # RAM-bound, not core-bound — see memory/handoff
 SCRIPTDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-MINDLOCK_ROOT="${MINDLOCK_ROOT:-/media/normega/BigStore/Mindlock}"
+MINDLOCK_ROOT="${MINDLOCK_ROOT:-/path/to/MindLock}"
 export MINDLOCK_ROOT
 
 case "$M" in

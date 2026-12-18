@@ -2,8 +2,8 @@
 # rerun_n56_ancillary.sh — regenerate the group tests that group_analysis.sh does NOT drive,
 # after sub-093 was re-included (N=56). Written 2026-08-30.
 set -uo pipefail
-cd /media/normega/BigStore/Mindlock
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
+cd /path/to/MindLock
+export MINDLOCK_ROOT=/path/to/MindLock
 for V in A B; do
   for s in E2_group.sh frame_main_effect.sh frame_covariate.sh \
            h1_global_control.sh h1_tissue_nuisance.sh; do

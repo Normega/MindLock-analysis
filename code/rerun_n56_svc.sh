@@ -3,8 +3,8 @@
 # at N=56. Variant A only: the N=55 archive has SVC_* maps under A alone.
 # Writes group/A/H3_<cov>_simple_<cond>/SVC_<cov>_* and group/svc_matrix_A.txt.
 set -uo pipefail
-cd /media/normega/BigStore/Mindlock
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
+cd /path/to/MindLock
+export MINDLOCK_ROOT=/path/to/MindLock
 echo "##### svc_covariates.sh A  $(date '+%F %T')"
 bash code/svc_covariates.sh A 2>&1 || echo "##### FAILED: svc_covariates.sh A"
 echo "##### SVC DONE $(date '+%F %T')"

@@ -36,7 +36,7 @@
 # Writes: group/reliability_icc.txt
 suppressPackageStartupMessages({ library(RNifti); library(data.table) })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 
 # Optional first argument selects the first-level MODEL: "" (registered, default),
 # "B" (canonical + temporal derivatives) or "C" (canonical + white_matter regressor).

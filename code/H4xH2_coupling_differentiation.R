@@ -35,7 +35,7 @@
 suppressPackageStartupMessages({
   library(data.table); library(RNifti); library(ggplot2)
 })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 FSLDIR <- Sys.getenv("FSLDIR", unset = path.expand("~/fsl"))
 fsl <- function(...) system(paste(file.path(FSLDIR, "share/fsl/bin", ...)), ignore.stdout = TRUE)
 V <- "A"; TMP <- file.path(tempdir(), "h4h2"); dir.create(TMP, showWarnings = FALSE)

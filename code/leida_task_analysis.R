@@ -24,7 +24,7 @@
 suppressPackageStartupMessages({
   library(data.table); library(RNifti); library(lmerTest); library(ggplot2)
 })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 source(file.path(ROOT, "code", "leida_core.R"))
 OUTD <- file.path(ROOT, "group", "leida")
 FIGD <- file.path(ROOT, "figures")

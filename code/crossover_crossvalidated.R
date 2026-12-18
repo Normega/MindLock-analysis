@@ -31,7 +31,7 @@
 # Writes: group/crossover_crossvalidated.txt
 # =============================================================================
 suppressPackageStartupMessages({ library(data.table); library(RNifti) })
-ROOT   <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT   <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 V      <- (\(a) if (length(a)) a[1] else "A")(commandArgs(trailingOnly = TRUE))
 NSPLIT <- as.integer(Sys.getenv("NSPLIT", unset = "500"))
 G      <- file.path(ROOT, "group", V)

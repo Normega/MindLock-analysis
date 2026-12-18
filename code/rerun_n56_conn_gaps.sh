@@ -18,7 +18,7 @@
 # restoring `strict` on exit. This script therefore waits for that restore marker before it
 # reads anything.
 set -uo pipefail
-ROOT="${MINDLOCK_ROOT:-/media/normega/BigStore/Mindlock}"
+ROOT="${MINDLOCK_ROOT:-/path/to/MindLock}"
 cd "$ROOT"
 PFCLOG="${PFCLOG:-}"
 STAMP="$(date +%Y%m%d)"

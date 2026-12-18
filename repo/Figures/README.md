@@ -13,7 +13,7 @@ root containing `fmriprep/`, `FSL/` and the `repo/` subtree. On the Linux box on
 variable covers every script in the project:
 
 ```bash
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
+export MINDLOCK_ROOT=/path/to/MindLock
 Rscript repo/Rcode/C2_Process_and_plot_behavioral_data.R
 ```
 
@@ -92,7 +92,7 @@ use a hot/cool scale for the sign of the effect, which is a different semantic
 `QC_FD_Timeseries.png`, all produced by `repo/Rcode/C5_MotionQC.R`:
 
 ```bash
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
+export MINDLOCK_ROOT=/path/to/MindLock
 Rscript repo/Rcode/C5_MotionQC.R
 ```
 

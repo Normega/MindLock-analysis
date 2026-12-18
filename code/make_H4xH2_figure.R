@@ -24,7 +24,7 @@ stop("superseded — figures/H4xH2.png is produced by code/H4xH2_coupling_differ
 # while neither condition alone shows "global blunting".
 # =============================================================================
 suppressPackageStartupMessages({ library(data.table); library(RNifti); library(ggplot2) })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 
 BLUE <- "#2a78d6"; ORNG <- "#eb6834"; SURF <- "#fcfcfb"
 INK <- "#0b0b0b"; INK2 <- "#52514e"; MUTED <- "#898781"; GRID <- "#e1e0d9"; AXIS <- "#c3c2b7"

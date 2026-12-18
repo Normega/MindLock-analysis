@@ -39,7 +39,7 @@
 # Writes: group/<V>/BetaSeries_{distress,vividness}/  (slope maps + randomise output)
 suppressPackageStartupMessages({ library(RNifti); library(data.table) })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 V    <- (\(a) if (length(a)) a[1] else "A")(commandArgs(trailingOnly = TRUE))
 RES  <- file.path(ROOT, "fsl_results", V)
 G    <- file.path(ROOT, "group", V)

@@ -33,7 +33,7 @@ import os, glob, re, sys
 import numpy as np
 from scipy import stats
 
-ROOT = os.environ.get("MINDLOCK_ROOT", "/media/normega/BigStore/Mindlock")
+ROOT = os.environ.get("MINDLOCK_ROOT", "/path/to/MindLock")
 TR, SHIFT, MIN_TR, MIN_TOTAL, NP = 0.8, 5.0, 20, 100, 90
 TSD = f"{ROOT}/group/leida/parcel_ts_task/bp0.01-0.1"
 

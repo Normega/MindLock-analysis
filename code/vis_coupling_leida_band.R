@@ -38,7 +38,7 @@
 suppressPackageStartupMessages({
   library(data.table); library(RNifti); library(lmerTest)
 })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 OUTD <- file.path(ROOT, "group", "leida")
 con <- file(file.path(OUTD, "vis_coupling_leida_band.txt"), "w"); sink(con, split = TRUE)
 

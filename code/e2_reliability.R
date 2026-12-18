@@ -28,7 +28,7 @@
 # Writes: group/e2_reliability.txt
 suppressPackageStartupMessages({ library(data.table) })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 CONN <- file.path(ROOT, "group", "connectivity")
 TSD  <- file.path(CONN, "network_ts_rest", "bp0.01-0.1")
 OUT  <- file.path(ROOT, "group", "e2_reliability.txt")

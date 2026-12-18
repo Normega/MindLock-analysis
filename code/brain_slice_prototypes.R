@@ -15,7 +15,7 @@
 # Writes three variants to figures/prototype_brain_*.png for comparison.
 # =============================================================================
 suppressPackageStartupMessages({ library(RNifti); library(ggplot2); library(data.table) })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 source(file.path(ROOT, "code", "palette.R"))
 FIGD <- file.path(ROOT, "figures")
 

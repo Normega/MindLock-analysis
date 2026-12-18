@@ -10,7 +10,7 @@ rm(list = ls())
 # Repository root. MINDLOCK_ROOT has the SAME meaning as in code/config.sh:
 # the analysis root containing fmriprep/, FSL/ and the repo/ subtree, so the
 # repository is $MINDLOCK_ROOT/repo. On Linux one variable suffices:
-#   export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
+#   export MINDLOCK_ROOT=/path/to/MindLock
 # On Windows, where the repo is on a different volume, set MINDLOCK_REPO:
 #   MINDLOCK_REPO="I:/Shared drives/MindLock/repo2/repo"
 # Treat an empty value as unset — Sys.getenv(unset=) only covers truly-absent

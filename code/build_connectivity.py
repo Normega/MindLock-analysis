@@ -28,7 +28,7 @@ Usage:  fslpython code/build_connectivity.py [--band 0.01 0.1] [--shift 5.0]
 import argparse, os, glob, csv, re
 import numpy as np
 
-ROOT = os.environ.get("MINDLOCK_ROOT", "/media/normega/BigStore/Mindlock")
+ROOT = os.environ.get("MINDLOCK_ROOT", "/path/to/MindLock")
 TR = 0.8
 MODE = {"Sense": "Decentered", "Judge": "Analytic"}
 CONTENT = {"N": "Neutral", "S": "Suicide"}

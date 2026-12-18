@@ -16,7 +16,7 @@
 
 suppressPackageStartupMessages({ library(data.table) })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 OUT  <- file.path(ROOT, "FSL", "confounds_rest")
 
 # Identical to C4_Create_FSL_EVs.R — keep these two lists in step. If you edit

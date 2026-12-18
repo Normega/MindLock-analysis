@@ -1,6 +1,6 @@
 H4/H5 — between-network connectivity, multilevel models
 Generated: 2026-09-04 18:31:38
-Input:     /media/normega/BigStore/Mindlock/group/connectivity/connectivity_long.csv
+Input:     /path/to/MindLock/group/connectivity/connectivity_long.csv
 Model:     z ~ Mode + (1 | ParticipantID), Fisher-z, Analytic = reference
            so b = Decentered - Analytic
 R:         R version 4.6.1 (2026-06-24)

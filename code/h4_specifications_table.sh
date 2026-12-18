@@ -11,7 +11,7 @@
 #
 # Writes: group/h4_twelve_specifications.txt
 set -uo pipefail
-ROOT="${MINDLOCK_ROOT:-/media/normega/BigStore/Mindlock}"
+ROOT="${MINDLOCK_ROOT:-/path/to/MindLock}"
 VAR="$ROOT/group/connectivity/variants"
 OUT="$ROOT/group/h4_twelve_specifications.txt"
 {

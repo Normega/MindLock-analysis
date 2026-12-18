@@ -16,9 +16,9 @@
 # H1/H2 already exist under both models and will hit the "SKIP (exists)" guard; that is
 # intended, they were done by run_model_bc.sh on 2026-09-02.
 set -uo pipefail
-cd /media/normega/BigStore/Mindlock
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
-export MINDLOCK_REPO=/media/normega/BigStore/Mindlock/repo
+cd /path/to/MindLock
+export MINDLOCK_ROOT=/path/to/MindLock
+export MINDLOCK_REPO=/path/to/MindLock/repo
 for M in B C; do
   export RESROOT_BASE="$MINDLOCK_ROOT/fsl_results_model$M"
   export GROUPBASE="$MINDLOCK_ROOT/group_model$M"

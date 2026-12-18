@@ -33,7 +33,7 @@ import os, glob, re, datetime
 import numpy as np
 from scipy import stats
 
-ROOT = os.environ.get("MINDLOCK_ROOT", "/media/normega/BigStore/Mindlock")
+ROOT = os.environ.get("MINDLOCK_ROOT", "/path/to/MindLock")
 TR, SHIFT, MIN_TR = 0.8, 5.0, 20
 FD_COL = 13                      # 0-based: 14th column, framewise_displacement
 MODE = {"Sense": "Decentered", "Judge": "Analytic"}

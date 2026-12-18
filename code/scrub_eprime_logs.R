@@ -21,7 +21,7 @@
 #
 # Verified 2026-10-02: C1 run on the output reproduces repo/Data/BehavioralProcessed.csv
 # byte-identically (221 runs, 13260 rows). code/reproduce_R.sh re-checks this every run.
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 SRC  <- Sys.getenv("MINDLOCK_EPRIME")
 DEST <- file.path(ROOT, "repo", "Data", "eprime")
 if (!nzchar(SRC) || !dir.exists(SRC))

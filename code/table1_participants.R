@@ -54,7 +54,7 @@
 # Writes: group/table1_participants.txt  (aggregate only)
 # =============================================================================
 suppressPackageStartupMessages({ library(data.table); library(readxl) })
-ROOT   <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT   <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 SCALED <- Sys.getenv("SCALEDATA", unset = file.path(ROOT, "ScaleData"))
 WB     <- file.path(SCALED, "baseline_combined.xlsx")
 if (!file.exists(WB)) stop("set SCALEDATA to the directory holding baseline_combined.xlsx")

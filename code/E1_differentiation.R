@@ -32,7 +32,7 @@ suppressPackageStartupMessages({
   library(RNifti); library(data.table); library(ggplot2)
 })
 
-ROOT  <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT  <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 FIGD  <- file.path(ROOT, "figures"); dir.create(FIGD, showWarnings = FALSE, recursive = TRUE)
 NPERM <- 5000
 THR   <- 0.95 + 0.5 / NPERM     # strict p < .05 on a 1-p map; see cluster_tables.sh

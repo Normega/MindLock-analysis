@@ -31,7 +31,7 @@
 # Writes: group/beta_series_roi.txt
 suppressPackageStartupMessages({ library(RNifti); library(data.table) })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 V    <- (\(a) if (length(a)) a[1] else "A")(commandArgs(trailingOnly = TRUE))
 RES  <- file.path(ROOT, "fsl_results", V)
 ROI  <- file.path(ROOT, "group", "roi")

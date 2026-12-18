@@ -8,9 +8,9 @@
 #     subjects). Only A was run on the first pass. BX_* and Frame_* really are A-only;
 #     this one is not.
 set -uo pipefail
-cd /media/normega/BigStore/Mindlock
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
-export MINDLOCK_REPO=/media/normega/BigStore/Mindlock/repo
+cd /path/to/MindLock
+export MINDLOCK_ROOT=/path/to/MindLock
+export MINDLOCK_REPO=/path/to/MindLock/repo
 echo "##### beta_series_randomise.sh A  $(date '+%F %T')"
 bash code/beta_series_randomise.sh A 2>&1 || echo "##### FAILED: beta_series_randomise.sh"
 echo "##### x_h4conn_group.sh B  $(date '+%F %T')"

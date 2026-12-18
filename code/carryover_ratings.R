@@ -15,7 +15,7 @@
 suppressPackageStartupMessages({
   library(dplyr); library(lme4); library(lmerTest)
 })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 OUT  <- file.path(ROOT, "group", "carryover_ratings.txt")
 
 d <- read.csv(file.path(ROOT, "repo", "Data", "BehavioralProcessed.csv"))

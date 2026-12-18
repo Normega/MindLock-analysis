@@ -26,7 +26,7 @@ suppressPackageStartupMessages({
   library(data.table); library(ggplot2); library(ggdist); library(ggpubr)
 })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 CONN <- file.path(ROOT, "group", "connectivity")
 FIGD <- file.path(ROOT, "figures")
 dir.create(FIGD, showWarnings = FALSE, recursive = TRUE)

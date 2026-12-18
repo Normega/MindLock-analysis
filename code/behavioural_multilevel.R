@@ -43,7 +43,7 @@
 suppressPackageStartupMessages({
   library(data.table); library(lme4); library(lmerTest); library(emmeans)
 })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 CSV  <- file.path(ROOT, "repo", "Data", "BehavioralProcessed.csv")
 OUT  <- file.path(ROOT, "group", "behavioural_multilevel.txt")
 stopifnot(file.exists(CSV))

@@ -16,7 +16,7 @@
 #
 # Trees: registered A and B, plus model B and model C (variant A only, as those trees run).
 set -uo pipefail
-ROOT="${MINDLOCK_ROOT:-/media/normega/BigStore/Mindlock}"
+ROOT="${MINDLOCK_ROOT:-/path/to/MindLock}"
 CODE="$ROOT/code"
 NPERM="${NPERM:-5000}"
 . "$CODE/config.sh"

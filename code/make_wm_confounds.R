@@ -24,7 +24,7 @@
 # model A and model C differ in exactly one regressor.
 suppressPackageStartupMessages({ library(data.table) })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 FP   <- file.path(ROOT, "fmriprep")
 OUT  <- file.path(ROOT, "FSL", "confounds_wm")
 REG  <- file.path(ROOT, "FSL", "confounds")

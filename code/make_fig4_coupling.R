@@ -21,7 +21,7 @@
 suppressPackageStartupMessages({
   library(data.table); library(ggplot2); library(cowplot)
 })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 FD   <- file.path(ROOT, "figures", "figdata")
 source(file.path(ROOT, "code", "palette.R"))
 

@@ -6,9 +6,9 @@
 # selection_bias_check.R both read group/A/X_H4conn_on_H2/{design.keep,design.mat} and
 # fail without it — that was the cause of both FAILs in the earlier stage runs.
 set -uo pipefail
-cd /media/normega/BigStore/Mindlock
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
-export MINDLOCK_REPO=/media/normega/BigStore/Mindlock/repo
+cd /path/to/MindLock
+export MINDLOCK_ROOT=/path/to/MindLock
+export MINDLOCK_REPO=/path/to/MindLock/repo
 echo "##### x_h4conn_group.sh A  $(date '+%F %T')"
 bash code/x_h4conn_group.sh A 2>&1 || { echo "##### FAILED: x_h4conn_group.sh"; exit 1; }
 echo "##### coupling_reliability.R  $(date '+%F %T')"

@@ -17,7 +17,7 @@
 # Writes: figures/Figure_cells_vs_baseline.png
 # =============================================================================
 suppressPackageStartupMessages({ library(data.table); library(ggplot2); library(cowplot) })
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 source(file.path(ROOT, "code", "fig_brain.R"))
 V   <- (\(a) if (length(a)) a[1] else "A")(commandArgs(trailingOnly = TRUE))
 FD  <- file.path(ROOT, "figures", "figdata", V)

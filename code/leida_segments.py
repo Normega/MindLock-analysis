@@ -21,7 +21,7 @@ Usage: python3 code/leida_segments.py [--window genmaint] [--band 0.04-0.07] [--
 import argparse, os, glob, sys
 import numpy as np
 
-ROOT = os.environ.get("MINDLOCK_ROOT", "/media/normega/BigStore/Mindlock")
+ROOT = os.environ.get("MINDLOCK_ROOT", "/path/to/MindLock")
 TR = 0.8
 MIN_TR = 20          # a usable block (same as build_connectivity.py)
 MIN_TOTAL = 100      # a usable subject x condition series

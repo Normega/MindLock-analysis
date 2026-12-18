@@ -12,8 +12,8 @@
 # Parcellation was rebuilt against the N=56 group mask (161984 vox) on 2026-08-31, so
 # these are re-extracted for ALL subjects, not just sub-093.
 set -uo pipefail
-cd /media/normega/BigStore/Mindlock
-export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
+cd /path/to/MindLock
+export MINDLOCK_ROOT=/path/to/MindLock
 export FSLDIR="$HOME/fsl"; . "$FSLDIR/etc/fslconf/fsl.sh" 2>/dev/null
 export PATH="$FSLDIR/share/fsl/bin:$PATH"
 OUT="$MINDLOCK_ROOT/group/leida/parcel_ts_task"

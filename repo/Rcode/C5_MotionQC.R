@@ -29,7 +29,7 @@ suppressMessages({
 
 # MINDLOCK_ROOT has the SAME meaning as in code/config.sh: the analysis root
 # containing fmriprep/, FSL/ and the repo/ subtree. On Linux that is enough:
-#   export MINDLOCK_ROOT=/media/normega/BigStore/Mindlock
+#   export MINDLOCK_ROOT=/path/to/MindLock
 # On Windows the repo and imaging live on different volumes, so override both:
 #   MINDLOCK_REPO="I:/Shared drives/MindLock/repo2/repo"
 #   MINDLOCK_IMAGING="G:/Mindlock"

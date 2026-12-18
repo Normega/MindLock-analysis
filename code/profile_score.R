@@ -64,7 +64,7 @@
 # that participant alone gives |r| = 0.999973. The port is the definition; the CSV is a
 # 2025 rendering of it.
 # =============================================================================
-ROOT   <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT   <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 SCALED <- Sys.getenv("SCALEDATA", unset = "")
 TRAIT_ONLY <- nzchar(Sys.getenv("TRAIT_ONLY", unset = ""))
 BEH    <- file.path(ROOT, "repo", "Data", "BehavioralProcessed.csv")

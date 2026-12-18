@@ -23,7 +23,7 @@ import os, glob, re, itertools, sys
 import numpy as np
 from scipy import stats
 
-ROOT = os.environ.get("MINDLOCK_ROOT", "/media/normega/BigStore/Mindlock")
+ROOT = os.environ.get("MINDLOCK_ROOT", "/path/to/MindLock")
 TR, SHIFT, MIN_TR, MIN_TOTAL = 0.8, 5.0, 20, 100
 NETS = ["SAL", "ECN", "SMN", "DMN", "VIS", "DMN_pfc", "ECN_pfc"]
 NESTED = {frozenset(("DMN", "DMN_pfc")), frozenset(("ECN", "ECN_pfc"))}

@@ -40,7 +40,7 @@ for (thispack in packages) {
   suppressPackageStartupMessages(library(thispack, character.only = TRUE, quietly = TRUE, verbose = FALSE))
 }
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 RES  <- file.path(ROOT, "fsl_results", "A")
 ROI  <- file.path(ROOT, "group", "roi")
 OUT  <- file.path(ROOT, "group", "order_carryover_imaging.txt")

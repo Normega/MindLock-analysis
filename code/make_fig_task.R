@@ -24,7 +24,7 @@ for (thispack in packages) {
   library(thispack, character.only = TRUE, quietly = TRUE, verbose = FALSE)
 }
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 source(file.path(ROOT, "code", "palette.R"))
 BEH <- file.path(ROOT, "repo", "Data", "BehavioralProcessed.csv")
 

@@ -47,7 +47,7 @@
 # Writes: group/rating_covariate_matrix.txt
 suppressPackageStartupMessages({ library(data.table) })
 
-ROOT  <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT  <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 OUT   <- file.path(ROOT, "group", "rating_covariate_matrix.txt")
 BEH   <- file.path(ROOT, "repo", "Data", "BehavioralProcessed.csv")
 SCAL  <- file.path(ROOT, "repo", "Data", "scalesWithComposite.csv")

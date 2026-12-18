@@ -25,7 +25,7 @@ import os, glob, re, sys
 import numpy as np
 from scipy.signal import butter, filtfilt, detrend
 
-ROOT = os.environ.get("MINDLOCK_ROOT", "/media/normega/BigStore/Mindlock")
+ROOT = os.environ.get("MINDLOCK_ROOT", "/path/to/MindLock")
 TR, LO, HI, SHIFT, MIN_TR = 0.8, 0.01, 0.10, 5.0, 20
 TSD = f"{ROOT}/group/connectivity/network_ts/bp{LO:g}-{HI:g}"
 

@@ -42,7 +42,7 @@
 # Writes: group/selection_bias_check.txt
 suppressPackageStartupMessages({ library(RNifti) })
 
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 V    <- (\(a) if (length(a)) a[1] else "A")(commandArgs(trailingOnly = TRUE))
 G    <- file.path(ROOT, "group", V)
 RES  <- file.path(ROOT, "fsl_results", V)

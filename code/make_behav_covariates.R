@@ -21,7 +21,7 @@
 #
 # Writes: group/behav_covariates.csv  (subid + six columns; aggregate per participant)
 suppressPackageStartupMessages(library(data.table))
-ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/media/normega/BigStore/Mindlock")
+ROOT <- Sys.getenv("MINDLOCK_ROOT", unset = "/path/to/MindLock")
 D <- fread(file.path(ROOT, "repo/Data/BehavioralProcessed.csv"))
 D <- D[trial_type == "FullBlock" & !is.na(imgrating) & !is.na(afrating)]
 D[, mode := ifelse(frame == "Sense", "Dec", "Ana")]

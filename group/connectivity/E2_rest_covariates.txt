@@ -1,6 +1,6 @@
 E2 — resting-state connectivity covariates
 Generated: 2026-08-31 10:35:14 
-Source: /media/normega/BigStore/Mindlock/group/connectivity/network_ts_rest/bp0.01-0.1 
+Source: /path/to/MindLock/group/connectivity/network_ts_rest/bp0.01-0.1 
 N = 54 participants with usable resting-state data
 Resting run length: 750 volumes @ TR 0.8s = 10.0 min
 
