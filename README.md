@@ -4,8 +4,8 @@ Analysis code and the public task data for the MindLock study: a preregistered
 task-fMRI experiment in which 56 adults with a history of recurrent suicidal depression held
 personal suicidal and neutral images under an analytic and a decentered mode.
 
-**Preregistration (OSF), anonymised view:**
-<https://osf.io/xctf6/overview?view_only=19877b5c905c4e18952ac76e5cb3b049>
+**Preregistration:** on the Open Science Framework. The link is withheld while the
+manuscript is under double-anonymous review, and will be added here on publication.
 
 The preregistration is the only part of the project held on OSF. Everything else — code,
 publishable data, aggregate results and figures — is here. The manuscript and its supplement,
@@ -223,6 +223,5 @@ by either licence and are available only as described above.
 
 ## Citation
 
-The manuscript is in preparation; this section will carry the citation on publication.
-Until then, please cite the preregistration:
-<https://osf.io/xctf6/overview?view_only=19877b5c905c4e18952ac76e5cb3b049>.
+The manuscript is under review; this section will carry the citation, and the link to the
+preregistration, on publication.

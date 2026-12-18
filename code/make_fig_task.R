@@ -1,6 +1,6 @@
 #!/usr/bin/env Rscript
 # =============================================================================
-# make_fig_task.R — task design figure (requested by L.T.W. and D.A., Oct 2026).
+# make_fig_task.R — task design figure (Oct 2026).
 #
 #   (A) One imagery block on a true time axis, with the first-level regressor
 #       each segment feeds (make_firstlevel_fsf.py, variant A).
