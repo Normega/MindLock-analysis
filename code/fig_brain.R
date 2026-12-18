@@ -184,10 +184,14 @@ uv_of <- function(ctx, d, plane, x, y, z) {
 ## ---- panels -----------------------------------------------------------------
 #' One brain panel.
 #'
-#' @param labels data.table with u, v, lab — region annotations, repelled.
+#' @param labels data.table with u, v, lab — region annotations, repelled. Optional
+#'               nx / ny columns nudge a label's text (panel units) off its marker,
+#'               for labels that would otherwise be repelled onto tissue.
 #' @param lr     draw the L/R hemisphere markers (axial/coronal only).
 #' @param title  slice caption, e.g. "z = +6".
-brain_panel <- function(d, labels = NULL, lr = FALSE, title = NULL, base = 11) {
+#' @param halo   outline label text in the page colour (legible on tissue).
+brain_panel <- function(d, labels = NULL, lr = FALSE, title = NULL, base = 11,
+                        halo = FALSE) {
   g <- ggplot() +
     geom_raster(data = d, aes(u, v, fill = fill)) +
     scale_fill_identity(guide = "none") +
@@ -213,6 +217,10 @@ brain_panel <- function(d, labels = NULL, lr = FALSE, title = NULL, base = 11) {
                  colour = INK, fill = NA) +
       ggrepel::geom_text_repel(
         data = labels, aes(u, v, label = lab), size = base / 3.7, colour = INK,
+        nudge_x = if (is.null(labels$nx)) 0 else labels$nx,
+        nudge_y = if (is.null(labels$ny)) 0 else labels$ny,
+        # halo: a thin page-coloured outline so text stays legible over tissue.
+        bg.color = if (halo) SURF else NA, bg.r = if (halo) .12 else 0,
         fontface = "bold", lineheight = .95, box.padding = .55,
         min.segment.length = 0, segment.colour = INK, segment.size = .3,
         max.overlaps = Inf, seed = 1)
@@ -351,6 +359,8 @@ short_label <- function(ho, x) {
   # different conventions in one panel.
   s <- tolower(s)
   s <- sub("^insular$", "insula", s)
+  # Harvard-Oxford misspells it ("Precuneous Cortex"); print the anatomical name.
+  s <- sub("precuneous", "precuneus", s, fixed = TRUE)
   # Even shorn of its parenthetical, "juxtapositional lobule" is both too long for
   # a slice and not what anyone reading the figure calls it. The atlas states the
   # equivalence itself, so use the conventional name.

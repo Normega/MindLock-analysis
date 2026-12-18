@@ -99,12 +99,15 @@ PY
 cp "$SRC/design.keep" "$OUT/design.keep" 2>/dev/null || true
 
 # --- 5. randomise. NO -D (contrasts test the intercept; see h1_global_control.sh)
+# SKIP_RANDOMISE=1 rebuilds only the report from existing maps (e.g. after a threshold change).
+if [ "${SKIP_RANDOMISE:-0}" != 1 ]; then
 echo "   $(date +%H:%M:%S) randomise starting"
 randomise -i "$REF" -o "$OUT/H1_tissuenuis" -d "$OUT/design.mat" -t "$OUT/design.con" \
           -m "$GMASK" -T -n "$NPERM" --uncorrp
+fi
 
 # --- 6. report -----------------------------------------------------------------
-THR=$(awk -v n="$NPERM" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+THR=$(corrp_thr "$NPERM")
 SUB="$FSLDIR/data/atlases/HarvardOxford/HarvardOxford-sub-maxprob-thr25-2mm.nii.gz"
 fslmaths "$SUB" -thr 1 -uthr 1 -bin "$T/a"; fslmaths "$SUB" -thr 12 -uthr 12 -bin "$T/b"
 fslmaths "$T/a" -add "$T/b" -bin "$T/WMa"

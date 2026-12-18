@@ -1,5 +1,5 @@
 H4 connectivity effect x H2 activation differentiation — EXPLORATORY, unregistered
-Generated: 2026-08-31 22:21:13 
+Generated: 2026-10-29 14:11:15 
 Variant A | N = 56 
 
 conn_diff = z(Dec) - z(Ana), DMN_pfc:ECN_pfc  (POSITIVE = the H4 effect)
@@ -13,7 +13,7 @@ conn_diff: mean +0.1036 (sd 0.2100)   mean FD: 0.1377 mm (sd 0.0680)
   Insula (anatomical)            -0.234  [-0.47,+0.03]  0.0820  |  -0.176  0.1949
   Operculum F/C/P (anatomical)   -0.302  [-0.52,-0.04]  0.0238  |  -0.253  0.0602
   Occipital (anatomical)         -0.041  [-0.30,+0.22]  0.7644  |  -0.010  0.9400
-  H2 cluster (FUNCTIONAL - circular) -0.203  [-0.44,+0.06]  0.1325  |  -0.089  0.5134
+  H2 cluster (FUNCTIONAL - circular) -0.187  [-0.43,+0.08]  0.1676  |  -0.081  0.5543
 
   Holm-adjusted across the 3 independent anatomical ROIs: INS p=0.164  OPE p=0.071  OCC p=0.764
 
@@ -23,7 +23,7 @@ conn_diff: mean +0.1036 (sd 0.2100)   mean FD: 0.1377 mm (sd 0.0680)
 === Interpretation guards ===
 * EXPLORATORY and unregistered, run after both H2 and H4 were known. Not a test
   of any registered hypothesis.
-* N = 55 gives 80% power for r ~ .37. Anything smaller than that is not
+* N = 56 gives 80% power for r ~ .37. Anything smaller than that is not
   detectable here, so a null does not establish independence of the two effects.
 * The H2-cluster ROI was selected on the group mean of the same cope and is
   reported for completeness only; the anatomical ROIs carry the inference.

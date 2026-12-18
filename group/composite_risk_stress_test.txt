@@ -1,6 +1,6 @@
 Stress test: distress reactivity x composite suicide risk
 Aggregate statistics only; scalesWithComposite.csv is controlled-access.
-Generated: 2026-09-04 18:19:00 
+Generated: 2026-10-29 11:47:41 
 
 risk composite overlaid from profileScore.csv 
 merged n = 53 (behavioural 56, scales 73)

@@ -1,5 +1,5 @@
 Visual coupling under decentering, in LEiDA's band (0.04-0.07 Hz) and window (genmaint)
-EXPLORATORY, unregistered. Generated: 2026-08-31 22:15:18 
+EXPLORATORY, unregistered. Generated: 2026-10-29 11:47:31 
 
 parcels per network:
 parcel_net

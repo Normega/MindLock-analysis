@@ -69,7 +69,7 @@ for COV in d_frame v_frame; do
   echo "   $(date '+%F %T') randomise, $NPERM perms, TFCE, two-tailed"
   randomise -i "$d/cope4d.nii.gz" -o "$d/$TEST" -d "$d/design.mat" -t "$d/design.con" \
             -m "$GMASK" -T -n "$NPERM" -x --uncorrp
-  THR=$(awk -v n="$NPERM" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+  THR=$(corrp_thr "$NPERM")
   for tail in 1 2; do
     f="$d/${TEST}_tfce_corrp_tstat${tail}.nii.gz"
     [ -f "$f" ] || continue

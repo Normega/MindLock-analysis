@@ -58,12 +58,13 @@ randomise -i "$d/cope4d.nii.gz" -o "$d/$PREFIX" -d "$d/design.mat" -t "$d/design
           -m "$GMASK" -T -n "$NPERM" -x --uncorrp -D
 
 echo
-echo "=== $TEST results (TFCE pcorr<.05; corrp strictly > 0.95) ==="
+THR=$(corrp_thr "$NPERM")
+echo "=== $TEST results (TFCE pFWE < $PFWE_TAIL per tail; corrp > $THR) ==="
 for tail in 1 2; do
   f="$d/${PREFIX}_tfce_corrp_tstat${tail}.nii.gz"
   [ -f "$f" ] || continue
   printf "  tail%s (%s): %6s sig vox   peak 1-p = %s\n" "$tail" \
     "$([ $tail = 1 ] && echo 'cov+' || echo 'cov-')" \
-    "$(fslstats "$f" -l 0.95 -V | awk '{print $1}')" \
+    "$(fslstats "$f" -l "$THR" -V | awk '{print $1}')" \
     "$(fslstats "$f" -R | awk '{printf "%.4f", $2}')"
 done

@@ -66,7 +66,7 @@ rc=$?
 if [ "$rc" -ne 0 ] || [ ! -f "$d/${TEST}_tfce_corrp_tstat2.nii.gz" ]; then
   echo "[$TEST] FAILED (rc=$rc) — see $d/randomise.log" >&2; exit 1
 fi
-THR=$(awk -v n="$NPERM" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+THR=$(corrp_thr "$NPERM")
 o=""
 for t in 1 2; do
   v=$(fslmaths "$d/${TEST}_tfce_corrp_tstat${t}.nii.gz" -thr "$THR" -bin "$d/.s" \

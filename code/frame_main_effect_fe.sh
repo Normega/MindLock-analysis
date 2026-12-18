@@ -118,7 +118,7 @@ echo "   $(date '+%F %T') randomise one-sample, N=${#subs[@]}, $NPERM perms"
 randomise -i "$d/cope4d.nii.gz" -o "$d/$TEST" -d "$d/design.mat" -t "$d/design.con" \
           -m "$GMASK" -T -n "$NPERM" -x --uncorrp
 
-THR=$(awk -v n="$NPERM" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+THR=$(corrp_thr "$NPERM")
 echo "== $TEST DONE $(date '+%F %T')"
 for t in 1 2; do
   f="$d/${TEST}_tfce_corrp_tstat${t}.nii.gz"; [ -f "$f" ] || continue

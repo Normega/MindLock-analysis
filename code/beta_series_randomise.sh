@@ -49,7 +49,7 @@ for NAME in distress vividness; do
             -m "$GMASK" -T -n "$NPERM" -x --uncorrp 2>&1 | tee "$d/randomise.log"
   for tail in 1 2; do
     f="$d/${TEST}_tfce_corrp_tstat${tail}.nii.gz"
-    [ -f "$f" ] && echo "   tstat$tail  $(fslstats "$f" -l 0.95 -V | awk '{print $1}') voxels (corrp > 0.95)"
+    [ -f "$f" ] && echo "   tstat$tail  $(fslstats "$f" -l "$(corrp_thr "$NPERM")" -V | awk '{print $1}') voxels (corrp > $(corrp_thr "$NPERM"))"
   done
 done
 echo "BETASERIES RANDOMISE DONE variant $V $(date '+%F %T')"

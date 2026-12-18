@@ -1,10 +1,10 @@
 LEiDA — Decentered vs Analytic occupancy (EXPLORATORY, unregistered)
-Generated: 2026-08-31 22:13:23 
+Generated: 2026-10-29 11:45:37 
 Band 0.04-0.07 Hz | window genmaint | AAL-90 | TR 0.8 s
 Clustering on pooled task eigenvectors (both modes).
 
 subject x mode files: 112
-eigenvectors: 57256 x 90  (4.3 s)
+eigenvectors: 57256 x 90  (4.2 s)
 participants: 56 | TRs per participant x mode: median 525
 
 === k = 4 [PRIMARY] (silhouette 0.1342) ===

@@ -19,8 +19,8 @@ cope2, whose reliability spans an order of magnitude by ROI (reliability_icc.txt
 brain measure                              SB_brain     x E2_SAL     x E2_DMN
 cope2 @ anatomical insula (indep.)            0.061        0.220        0.215
 cope2 @ supramarginal/angular (indep.)        0.132        0.324        0.316
-cope2 @ H2 cluster (circular)                 0.204        0.403        0.392
-cope2 @ X_H4conn cluster (circular)           0.514        0.640        0.623
+cope2 @ H2 cluster (circular)                 0.163        0.360        0.351
+cope2 @ X_H4conn cluster (circular)           0.522        0.645        0.628
 
 Read with the upper-bound warning above: these ceilings are themselves optimistic,
 and the two circular rows are optimistic a second time over. The E2 null is bounded

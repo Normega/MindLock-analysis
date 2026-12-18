@@ -62,13 +62,13 @@ run_e2 "E2_sal_interaction" e2_sal
 run_e2 "E2_dmn_interaction" e2_dmn
 
 echo
-echo "=== E2 results (TFCE pcorr<.05; corrp strictly > 0.95) ==="
-THR=$(awk -v n="$NPERM" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+THR=$(corrp_thr "$NPERM")
+echo "=== E2 results (TFCE pFWE < $PFWE_TAIL per tail; corrp > $THR) ==="
 for t in E2_sal_interaction E2_dmn_interaction; do
   for tail in 1 2; do
     f="$GROUP/$t/${t}_tfce_corrp_tstat${tail}.nii.gz"
     [ -f "$f" ] || continue
-    n=$(fslstats "$f" -l 0.95 -V | awk '{print $1}')
+    n=$(fslstats "$f" -l "$THR" -V | awk '{print $1}')
     pk=$(fslstats "$f" -R | awk '{printf "%.4f", $2}')
     printf "  %-22s tail%s (%s): %6s sig vox   peak 1-p = %s\n" \
       "$t" "$tail" "$([ $tail = 1 ] && echo 'cov+' || echo 'cov-')" "$n" "$pk"

@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # cluster_tables.sh <A|B>
-# Manuscript cluster tables for the significant group results (TFCE-corrected, pcorr<.05).
+# Manuscript cluster tables for the significant group results (TFCE-corrected, pFWE < PFWE_TAIL per tail; config.sh).
 # For each contrast: connected clusters within the TFCE-significant mask, with size, peak t,
 # peak MNI coordinate, and Harvard-Oxford label. Data are MNI152NLin2009cAsym; maps are
 # resampled to MNI152 2mm (sform affine) so coordinates/labels use the HO atlas space.
@@ -34,12 +34,12 @@ MINEXT=10   # drop clusters < 10 (2mm) voxels
 PEAKDIST="${PEAKDIST:-15}"
 
 # Significance threshold on the randomise corrp (1-p) maps.
-# "pcorr < .05" means corrp > 0.95 STRICTLY, but fslmaths -thr is >= , so a plain
-# -thr 0.95 also admits voxels sitting exactly on corrp = 0.95 (i.e. p == .05).
-# corrp is quantised at 1/NPERM, so threshold half a step above 0.95: that excludes
-# the 0.95 level and includes the next one up. NPERM must match group_analysis.sh.
+# pFWE < PFWE_TAIL (per tail; config.sh) means corrp > 1 - PFWE_TAIL STRICTLY, but
+# fslmaths -thr is >= . corrp is quantised at 1/NPERM, so corrp_thr sits half a step
+# above that level: it excludes voxels at exactly p = PFWE_TAIL and includes the next
+# level up. NPERM must match group_analysis.sh.
 NPERM="${NPERM:-5000}"
-THR=$(awk -v n="$NPERM" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+THR=$(corrp_thr "$NPERM")
 
 # contrast: <testdir>:<tail>:<label>
 # CONTRASTS_OVERRIDE is env-settable (semicolon-separated entries of the same form) so
@@ -84,7 +84,7 @@ for entry in "${CONTRASTS[@]}"; do
   fslmaths "$TMP/t2" -mas "$TMP/sig2" "$TMP/mt"
   nsig=$(fslstats "$TMP/mt" -l 0.0001 -V | awk '{print $1}')
   echo ""
-  echo "### $label   (TFCE pcorr<.05; $nsig voxels @2mm)"
+  echo "### $label   (TFCE pFWE<$PFWE_TAIL per tail; $nsig voxels @2mm)"
   printf "   %-8s %-7s  %-16s  %s\n" "k(vox)" "peak t" "peak MNI (x y z)" "Harvard-Oxford"
   # 'lmax' rows are local maxima INSIDE the cluster printed above them, >= PEAKDIST mm
   # apart. They carry no extent of their own, hence no k. The leading token is

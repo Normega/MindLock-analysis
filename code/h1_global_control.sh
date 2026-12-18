@@ -71,13 +71,16 @@ PY
 cp "$SRC/design.keep" "$OUT/design.keep" 2>/dev/null || true
 
 # --- randomise. NO -D (see header). --------------------------------------------
+# SKIP_RANDOMISE=1 rebuilds only the report from existing maps (e.g. after a threshold change).
+if [ "${SKIP_RANDOMISE:-0}" != 1 ]; then
 echo "   $(date +%H:%M:%S) randomise starting"
 randomise -i "$SRC/cope4d.nii.gz" -o "$OUT/H1_globalctrl" \
           -d "$OUT/design.mat" -t "$OUT/design.con" \
           -m "$GMASK" -T -n "$NPERM" --uncorrp
+fi
 
 # --- report: extent and tissue composition, old vs new -------------------------
-THR=$(awk -v n="$NPERM" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+THR=$(corrp_thr "$NPERM")
 STD="$FSLDIR/data/standard/MNI152_T1_2mm_brain"
 SUB="$FSLDIR/data/atlases/HarvardOxford/HarvardOxford-sub-maxprob-thr25-2mm.nii.gz"
 T="${TMPDIR:-/tmp}/h1gc_$V"; mkdir -p "$T"

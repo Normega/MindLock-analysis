@@ -24,7 +24,8 @@ bg   <- readNifti(file.path(ROOT, "figures", "figdata", "A", "std_brain.nii.gz")
 corp <- readNifti(file.path(ROOT, "group", "A", "H2_DecVsAnal", "H2_DecVsAnal_tfce_corrp_tstat2.nii.gz"))
 tst  <- readNifti(file.path(ROOT, "group", "A", "H2_DecVsAnal", "H2_DecVsAnal_tstat2.nii.gz"))
 hdr  <- niftiHeader(corp)
-sig  <- corp > (0.95 + 0.5/5000)
+source(file.path(ROOT, "code", "corrp_threshold.R"))
+sig  <- corp > corrp_thr()
 
 # voxel index <-> mm, via the sform (diagonal on this grid)
 i2x <- function(i) hdr$srow_x[1]*(i-1) + hdr$srow_x[4]

@@ -1,5 +1,5 @@
 E1 — Imagery Differentiation vs Mode Differentiation
-Generated: 2026-09-04 22:28:40 
+Generated: 2026-10-29 11:45:28 
 Mask threshold: uncorrected p < .05 both tails (LOCKED 2026-07-27 before results)
 Scores: mean over mask voxels of |subject-level cope|.
 R: R version 4.6.1 (2026-06-24) 

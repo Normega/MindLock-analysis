@@ -149,10 +149,12 @@ note <- ggdraw() + draw_label(sprintf(paste0(
   " no cell of the 12-test specificity matrix survives.  n = %d."), n),
   size = 7.5, x = 0, hjust = 0, colour = MUTED, lineheight = 1.2)
 
-final <- plot_grid(title, body, note, ncol = 1, rel_heights = c(0.08, 1, 0.13)) +
+# No embedded title or note (journal rule, as for the main figures): the supplement's
+# figure legend carries the explanation, so numbers live in one place.
+final <- plot_grid(body, ncol = 1) +
   theme(plot.background = element_rect(fill = SURF, colour = NA))
 
-ggsave(OUT, final, width = 9.0, height = 3.8, dpi = 400, bg = SURF)
+ggsave(OUT, final, width = 9.0, height = 3.3, dpi = 400, bg = SURF)
 
 cat(sprintf("SAVED %s\n  slices z = %s  |  rum t %.2f-%.2f  |  r = %+.3f  CI [%.2f, %.2f]  n = %d\n",
             OUT, paste(vapply(ks, function(k) sprintf("%+d", round(ctx$i2z(k))), ""),

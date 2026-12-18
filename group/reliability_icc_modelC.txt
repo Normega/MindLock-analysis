@@ -8,58 +8,58 @@ which is the estimate actually entering the group analysis.
 scale reliability of 0.85.
 
 contrast                         ROI                                     n  ICC2,1  ICC3,1   SB(4)  split-r  ceiling
-cope1 (H1 Suicide-Neutral)       H1 cluster (functional, circular)      52   0.030   0.030   0.110   -0.038    0.306
-cope1 (H1 Suicide-Neutral)       H2 cluster (functional, circular)      52   0.331   0.338   0.664    0.441    0.751
-cope1 (H1 Suicide-Neutral)       X_H4conn cluster (circular)            52   0.139   0.140   0.392    0.336    0.577
+cope1 (H1 Suicide-Neutral)       H1 cluster (functional, circular)      52  -0.037  -0.037  -0.168   -0.111       NA
+cope1 (H1 Suicide-Neutral)       H2 cluster (functional, circular)      52   0.318   0.324   0.651    0.427    0.744
+cope1 (H1 Suicide-Neutral)       X_H4conn cluster (circular)            52   0.102   0.103   0.313    0.296    0.515
 cope1 (H1 Suicide-Neutral)       L-insula 6mm sphere (Fig 4)            52  -0.051  -0.051  -0.242   -0.147       NA
 cope1 (H1 Suicide-Neutral)       Insula, anatomical (independent)       52   0.115   0.118   0.341    0.105    0.539
 cope1 (H1 Suicide-Neutral)       L SPL/postcentral, anat (indep)        52   0.189   0.188   0.483    0.411    0.640
 cope1 (H1 Suicide-Neutral)       Supramarginal/angular, anat (indep)     52   0.201   0.206   0.501    0.341    0.653
-cope2 (H2 Dec-Anal interaction)  H1 cluster (functional, circular)      52   0.109   0.109   0.328    0.172    0.528
-cope2 (H2 Dec-Anal interaction)  H2 cluster (functional, circular)      52   0.040   0.042   0.144    0.234    0.349
-cope2 (H2 Dec-Anal interaction)  X_H4conn cluster (circular)            52   0.184   0.190   0.474    0.393    0.635
+cope2 (H2 Dec-Anal interaction)  H1 cluster (functional, circular)      52   0.094   0.093   0.293    0.179    0.499
+cope2 (H2 Dec-Anal interaction)  H2 cluster (functional, circular)      52   0.030   0.031   0.109    0.213    0.305
+cope2 (H2 Dec-Anal interaction)  X_H4conn cluster (circular)            52   0.191   0.197   0.485    0.413    0.642
 cope2 (H2 Dec-Anal interaction)  L-insula 6mm sphere (Fig 4)            52  -0.123  -0.127  -0.784   -0.119       NA
 cope2 (H2 Dec-Anal interaction)  Insula, anatomical (independent)       52   0.009   0.009   0.035    0.190    0.172
 cope2 (H2 Dec-Anal interaction)  L SPL/postcentral, anat (indep)        52   0.079   0.080   0.255    0.273    0.465
 cope2 (H2 Dec-Anal interaction)  Supramarginal/angular, anat (indep)     52   0.028   0.028   0.105    0.101    0.299
-cope3 (Decentered reactivity)    H1 cluster (functional, circular)      52   0.059   0.058   0.201    0.023    0.413
-cope3 (Decentered reactivity)    H2 cluster (functional, circular)      52   0.060   0.063   0.204    0.303    0.417
-cope3 (Decentered reactivity)    X_H4conn cluster (circular)            52   0.123   0.127   0.359    0.282    0.553
+cope3 (Decentered reactivity)    H1 cluster (functional, circular)      52   0.146   0.144   0.405    0.242    0.587
+cope3 (Decentered reactivity)    H2 cluster (functional, circular)      52   0.046   0.049   0.163    0.282    0.372
+cope3 (Decentered reactivity)    X_H4conn cluster (circular)            52   0.114   0.118   0.340    0.273    0.538
 cope3 (Decentered reactivity)    L-insula 6mm sphere (Fig 4)            52  -0.039  -0.039  -0.177    0.009       NA
 cope3 (Decentered reactivity)    Insula, anatomical (independent)       52   0.041   0.042   0.146    0.051    0.353
 cope3 (Decentered reactivity)    L SPL/postcentral, anat (indep)        52   0.040   0.041   0.143    0.161    0.349
 cope3 (Decentered reactivity)    Supramarginal/angular, anat (indep)     52   0.003   0.003   0.013    0.085    0.105
-cope4 (Analytic reactivity)      H1 cluster (functional, circular)      52   0.067   0.067   0.223    0.070    0.435
-cope4 (Analytic reactivity)      H2 cluster (functional, circular)      52   0.275   0.278   0.603    0.389    0.716
-cope4 (Analytic reactivity)      X_H4conn cluster (circular)            52   0.193   0.196   0.490    0.425    0.645
+cope4 (Analytic reactivity)      H1 cluster (functional, circular)      52  -0.103  -0.102  -0.595   -0.235       NA
+cope4 (Analytic reactivity)      H2 cluster (functional, circular)      52   0.269   0.272   0.595    0.376    0.711
+cope4 (Analytic reactivity)      X_H4conn cluster (circular)            52   0.181   0.183   0.469    0.430    0.631
 cope4 (Analytic reactivity)      L-insula 6mm sphere (Fig 4)            52  -0.117  -0.119  -0.717   -0.222       NA
 cope4 (Analytic reactivity)      Insula, anatomical (independent)       52   0.078   0.079   0.253    0.230    0.464
 cope4 (Analytic reactivity)      L SPL/postcentral, anat (indep)        52   0.197   0.197   0.496    0.463    0.649
 cope4 (Analytic reactivity)      Supramarginal/angular, anat (indep)     52   0.186   0.189   0.477    0.307    0.637
-cope5 CELL Dec x Neutral         H1 cluster (functional, circular)      52   0.200   0.200   0.501    0.239    0.652
-cope5 CELL Dec x Neutral         H2 cluster (functional, circular)      52   0.452   0.459   0.768    0.526    0.808
-cope5 CELL Dec x Neutral         X_H4conn cluster (circular)            52   0.493   0.503   0.796    0.701    0.822
+cope5 CELL Dec x Neutral         H1 cluster (functional, circular)      52   0.204   0.204   0.506    0.320    0.656
+cope5 CELL Dec x Neutral         H2 cluster (functional, circular)      52   0.476   0.484   0.784    0.560    0.816
+cope5 CELL Dec x Neutral         X_H4conn cluster (circular)            52   0.467   0.477   0.778    0.711    0.813
 cope5 CELL Dec x Neutral         L-insula 6mm sphere (Fig 4)            52   0.245   0.244   0.564    0.578    0.693
 cope5 CELL Dec x Neutral         Insula, anatomical (independent)       52   0.177   0.175   0.463    0.284    0.627
 cope5 CELL Dec x Neutral         L SPL/postcentral, anat (indep)        52   0.428   0.427   0.749    0.552    0.798
 cope5 CELL Dec x Neutral         Supramarginal/angular, anat (indep)     52   0.233   0.232   0.549    0.334    0.683
-cope6 CELL Dec x Suicide         H1 cluster (functional, circular)      52   0.183   0.182   0.473    0.397    0.634
-cope6 CELL Dec x Suicide         H2 cluster (functional, circular)      52   0.196   0.195   0.494    0.375    0.648
-cope6 CELL Dec x Suicide         X_H4conn cluster (circular)            52   0.338   0.341   0.671    0.631    0.755
+cope6 CELL Dec x Suicide         H1 cluster (functional, circular)      52   0.249   0.251   0.570    0.427    0.696
+cope6 CELL Dec x Suicide         H2 cluster (functional, circular)      52   0.200   0.199   0.499    0.379    0.651
+cope6 CELL Dec x Suicide         X_H4conn cluster (circular)            52   0.330   0.332   0.663    0.636    0.751
 cope6 CELL Dec x Suicide         L-insula 6mm sphere (Fig 4)            52   0.070   0.071   0.231    0.153    0.443
 cope6 CELL Dec x Suicide         Insula, anatomical (independent)       52   0.123   0.125   0.360    0.196    0.553
 cope6 CELL Dec x Suicide         L SPL/postcentral, anat (indep)        52   0.204   0.203   0.506    0.400    0.656
 cope6 CELL Dec x Suicide         Supramarginal/angular, anat (indep)     52   0.138   0.139   0.391    0.374    0.577
-cope7 CELL Anal x Neutral        H1 cluster (functional, circular)      52   0.221   0.227   0.531    0.402    0.672
-cope7 CELL Anal x Neutral        H2 cluster (functional, circular)      52   0.422   0.419   0.745    0.612    0.796
-cope7 CELL Anal x Neutral        X_H4conn cluster (circular)            52   0.417   0.431   0.741    0.521    0.794
+cope7 CELL Anal x Neutral        H1 cluster (functional, circular)      52   0.104   0.104   0.318    0.110    0.520
+cope7 CELL Anal x Neutral        H2 cluster (functional, circular)      52   0.433   0.429   0.753    0.614    0.800
+cope7 CELL Anal x Neutral        X_H4conn cluster (circular)            52   0.413   0.429   0.738    0.536    0.792
 cope7 CELL Anal x Neutral        L-insula 6mm sphere (Fig 4)            52  -0.036  -0.037  -0.161   -0.075       NA
 cope7 CELL Anal x Neutral        Insula, anatomical (independent)       52   0.186   0.189   0.477    0.529    0.637
 cope7 CELL Anal x Neutral        L SPL/postcentral, anat (indep)        52   0.423   0.426   0.746    0.554    0.796
 cope7 CELL Anal x Neutral        Supramarginal/angular, anat (indep)     52   0.325   0.323   0.658    0.555    0.748
-cope8 CELL Anal x Suicide        H1 cluster (functional, circular)      52   0.126   0.128   0.365    0.186    0.557
-cope8 CELL Anal x Suicide        H2 cluster (functional, circular)      52   0.215   0.220   0.523    0.435    0.667
-cope8 CELL Anal x Suicide        X_H4conn cluster (circular)            52   0.282   0.319   0.612    0.602    0.721
+cope8 CELL Anal x Suicide        H1 cluster (functional, circular)      52   0.100   0.102   0.309    0.088    0.512
+cope8 CELL Anal x Suicide        H2 cluster (functional, circular)      52   0.203   0.208   0.505    0.426    0.655
+cope8 CELL Anal x Suicide        X_H4conn cluster (circular)            52   0.259   0.292   0.583    0.577    0.704
 cope8 CELL Anal x Suicide        L-insula 6mm sphere (Fig 4)            52   0.064   0.063   0.214   -0.023    0.426
 cope8 CELL Anal x Suicide        Insula, anatomical (independent)       52   0.334   0.331   0.667    0.476    0.753
 cope8 CELL Anal x Suicide        L SPL/postcentral, anat (indep)        52   0.271   0.281   0.597    0.595    0.713

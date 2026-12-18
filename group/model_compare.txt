@@ -1,25 +1,25 @@
-First-level model comparison — variant A, corrp > 0.950100 (TFCE, 5000 perms)
+First-level model comparison — variant A, corrp > 0.975100 (TFCE, 5000 perms)
 Analysis-mask base rate: WM 31.0%, cortex 54.9%.
 Peak t is the max of the t map inside the corrected cluster.
 
 REGISTERED (canonical HRF, 20 confounds) — the confirmatory model
   N = 56, mask = 161984 voxels
-  H1  Suicide > Neutral                 3795 vox   WM  58.0%  cortex  26.2%   peak t 5.15
-  H1  Neutral > Suicide                 6880 vox   WM  19.0%  cortex  78.6%   peak t 10.73
+  H1  Suicide > Neutral                 1576 vox   WM  71.6%  cortex  11.3%   peak t 5.15
+  H1  Neutral > Suicide                 6072 vox   WM  19.3%  cortex  78.7%   peak t 10.73
   H2  Dec > Anal reactivity                0 vox                                peak t 4.57 (uncorr)
-  H2  Anal > Dec reactivity            20056 vox   WM  26.9%  cortex  67.7%   peak t 6.14
+  H2  Anal > Dec reactivity            13529 vox   WM  26.0%  cortex  71.4%   peak t 6.14
 
 MODEL B (+ temporal derivatives on task EVs) — is the response DELAYED?
   N = 56, mask = 161984 voxels
-  H1  Suicide > Neutral                 5639 vox   WM  48.4%  cortex  33.9%   peak t 5.60
-  H1  Neutral > Suicide                 6298 vox   WM  19.5%  cortex  78.7%   peak t 10.95
+  H1  Suicide > Neutral                 3040 vox   WM  49.9%  cortex  34.8%   peak t 5.60
+  H1  Neutral > Suicide                 5533 vox   WM  19.8%  cortex  78.6%   peak t 10.95
   H2  Dec > Anal reactivity                0 vox                                peak t 4.27 (uncorr)
-  H2  Anal > Dec reactivity            14752 vox   WM  27.2%  cortex  70.4%   peak t 6.09
+  H2  Anal > Dec reactivity            10165 vox   WM  25.9%  cortex  73.5%   peak t 6.09
 
 MODEL C (+ white_matter regressor, 21 confounds) — how much of H1 needs WM signal?
   N = 56, mask = 161984 voxels
   H1  Suicide > Neutral                    0 vox                                peak t 4.92 (uncorr)
-  H1  Neutral > Suicide                 9589 vox   WM  19.8%  cortex  76.2%   peak t 10.94
+  H1  Neutral > Suicide                 8163 vox   WM  19.5%  cortex  77.0%   peak t 10.94
   H2  Dec > Anal reactivity                0 vox                                peak t 4.49 (uncorr)
-  H2  Anal > Dec reactivity             8560 vox   WM  21.8%  cortex  77.3%   peak t 6.10
+  H2  Anal > Dec reactivity             4270 vox   WM  21.3%  cortex  78.1%   peak t 6.10
 

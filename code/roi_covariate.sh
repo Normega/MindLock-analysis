@@ -26,10 +26,10 @@ REF="$G/H1_SuiVsNeu/cope4d.nii.gz"
 ATL="$FSLDIR/data/atlases/HarvardOxford/HarvardOxford-cort-maxprob-thr25-2mm.nii.gz"
 
 # functional ROIs
-# pcorr<.05 means corrp STRICTLY > 0.95, but fslmaths -thr is >= , so threshold half a
-# quantisation step (1/NPERM) above 0.95 or voxels at exactly p=.05 are included.
+# pFWE < PFWE_TAIL (config.sh) means corrp STRICTLY > 1 - PFWE_TAIL, but fslmaths -thr is
+# >= , so corrp_thr sits half a quantisation step (1/NPERM) above it.
 # Matches cluster_tables.sh and prep_figdata.sh.
-CTHR=$(awk -v n="${NPERM:-5000}" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+CTHR=$(corrp_thr "${NPERM:-5000}")
 fslmaths "$G/H1_SuiVsNeu/H1_SuiVsNeu_tfce_corrp_tstat1.nii.gz"  -thr "$CTHR" -bin "$TMP/roi_H1pos"
 fslmaths "$G/H2_DecVsAnal/H2_DecVsAnal_tfce_corrp_tstat2.nii.gz" -thr "$CTHR" -bin "$TMP/roi_H2neg"
 # anatomical ROIs (HO maxprob values): occipital=22,23,40,48 ; insula=2 ; precuneus=30

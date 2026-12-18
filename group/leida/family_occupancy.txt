@@ -1,5 +1,5 @@
 LEiDA occupancy by STATE FAMILY — the DMN<->VIS exchange
-EXPLORATORY, unregistered. Generated: 2026-08-31 22:15:15 
+EXPLORATORY, unregistered. Generated: 2026-10-29 11:47:29 
 
 === Occupancy change by family, Decentered - Analytic ===
 

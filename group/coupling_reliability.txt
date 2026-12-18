@@ -47,9 +47,9 @@ measure with no detectable between-participant variance cannot support ANY
 between-participant correlation, at any sample size.
 
 brain measure                           SB4_brain  old ceiling  NEW ceiling
-cope4 @ X_H4conn cluster (circular)         0.379        0.568           NA
+cope4 @ X_H4conn cluster (circular)         0.369        0.560           NA
 cope4 @ L SPL/postcentral (indep.)          0.320        0.522           NA
-cope3 @ X_H4conn cluster (circular)         0.421        0.598           NA
-cope2 @ X_H4conn cluster (circular)         0.514        0.661           NA
+cope3 @ X_H4conn cluster (circular)         0.398        0.582           NA
+cope2 @ X_H4conn cluster (circular)         0.522        0.666           NA
 
 SB4_brain values are read across from group/reliability_icc.txt.

@@ -29,7 +29,7 @@ T="${TMPDIR:-/tmp}/modelcmp.$$"
 mkdir -p "$T"
 trap 'rm -rf "$T"' EXIT
 
-THR=$(awk -v n="$NPERM" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+THR=$(corrp_thr "$NPERM")
 STD="$FSLDIR/data/standard/MNI152_T1_2mm_brain"
 SUB="$FSLDIR/data/atlases/HarvardOxford/HarvardOxford-sub-maxprob-thr25-2mm.nii.gz"
 fslmaths "$SUB" -thr 1 -uthr 1 -bin "$T/a"; fslmaths "$SUB" -thr 12 -uthr 12 -bin "$T/b"

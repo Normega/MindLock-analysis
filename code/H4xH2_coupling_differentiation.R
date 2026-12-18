@@ -92,7 +92,8 @@ for (nm in names(ROIS)) {
   fsl(sprintf("fslmaths %s -thr 0.5 -bin -mas %s %s", file.path(TMP, nm), GM, file.path(TMP, nm)))
 }
 # functional H2 cluster (circular -- flagged)
-NPERM <- 5000; THR <- 0.95 + 0.5 / NPERM
+source(file.path(ROOT, "code", "corrp_threshold.R"))
+NPERM <- 5000; THR <- corrp_thr(NPERM)
 fsl(sprintf("fslmaths %s -thr %.6f -bin %s",
             file.path(ROOT, "group", V, "H2_DecVsAnal", "H2_DecVsAnal_tfce_corrp_tstat2.nii.gz"),
             THR, file.path(TMP, "H2FUNC")))
@@ -152,7 +153,7 @@ cat(sprintf("  r(conn_diff, meanFD) = %+.3f  p = %.4f\n", ctm$estimate, ctm$p.va
 cat("\n=== Interpretation guards ===\n")
 cat("* EXPLORATORY and unregistered, run after both H2 and H4 were known. Not a test\n")
 cat("  of any registered hypothesis.\n")
-cat("* N = 55 gives 80% power for r ~ .37. Anything smaller than that is not\n")
+cat("* N = 56 gives 80% power for r ~ .37. Anything smaller than that is not\n")
 cat("  detectable here, so a null does not establish independence of the two effects.\n")
 cat("* The H2-cluster ROI was selected on the group mean of the same cope and is\n")
 cat("  reported for completeness only; the anatomical ROIs carry the inference.\n")
@@ -181,7 +182,7 @@ p <- ggplot(pd, aes(x, y)) +
             size = 3.2, colour = INK, fontface = "bold", inherit.aes = FALSE) +
   facet_wrap(~roi, scales = "free_y", nrow = 1) +
   labs(title = "Does greater prefrontal DMN-ECN coupling accompany greater analytic-vs-decentered differentiation?",
-       subtitle = "x: per-participant H4 effect, z(Decentered) - z(Analytic).   y: per-participant H2 effect, [Sui-Neu]Analytic - [Sui-Neu]Decentered.\nPositive on both axes = the group-level direction of each finding. N = 55, exploratory.",
+       subtitle = paste0("x: per-participant H4 effect, z(Decentered) - z(Analytic).   y: per-participant H2 effect, [Sui-Neu]Analytic - [Sui-Neu]Decentered.\nPositive on both axes = the group-level direction of each finding. N = ", nrow(D), ", exploratory."),
        x = "connectivity difference (Fisher z)", y = "activation differentiation (Ana - Dec)",
        caption = "Anatomical ROIs are independent of the H2 selection contrast and carry the inference; the H2-cluster ROI is circular and shown for completeness.") +
   theme_minimal(base_size = 11, base_family = "sans") +

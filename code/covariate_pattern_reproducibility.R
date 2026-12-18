@@ -44,6 +44,7 @@ V      <- (\(a) if (length(a)) a[1] else "A")(commandArgs(trailingOnly = TRUE))
 RES    <- file.path(ROOT, "fsl_results", V)
 G      <- file.path(ROOT, "group", V)
 OUT    <- file.path(ROOT, "group", "covariate_pattern_reproducibility.txt")
+source(file.path(ROOT, "code", "corrp_threshold.R"))
 NSPLIT <- as.integer(Sys.getenv("NSPLIT", "300"))
 set.seed(7)
 
@@ -51,7 +52,7 @@ mask <- which(as.vector(readNifti(file.path(G, "group_mask.nii.gz"))) > 0.5)
 terr <- local({
   f <- file.path(G, "SE_reactivity_Anal", "SE_reactivity_Anal_tfce_corrp_tstat1.nii.gz")
   if (!file.exists(f)) return(NULL)
-  which(as.vector(readNifti(f))[mask] > 0.9500001)
+  which(as.vector(readNifti(f))[mask] > corrp_thr())
 })
 cat(sprintf("mask %d voxels; analytic-reactivity territory %s\n", length(mask),
             if (is.null(terr)) "unavailable" else paste(length(terr), "voxels")))

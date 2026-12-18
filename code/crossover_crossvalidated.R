@@ -37,7 +37,8 @@ NSPLIT <- as.integer(Sys.getenv("NSPLIT", unset = "500"))
 G      <- file.path(ROOT, "group", V)
 RES    <- file.path(ROOT, "fsl_results", V)
 OUT    <- file.path(ROOT, "group", "crossover_crossvalidated.txt")
-THR    <- 0.9501
+source(file.path(ROOT, "code", "corrp_threshold.R"))
+THR    <- corrp_thr()
 set.seed(11)
 
 subs <- readLines(file.path(G, "H2_DecVsAnal", "design.keep"))

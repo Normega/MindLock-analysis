@@ -10,7 +10,7 @@ set -euo pipefail
 SCRIPTDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$SCRIPTDIR/config.sh"
 NPERM="${NPERM:-5000}"
-THR=$(awk -v n="$NPERM" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+THR=$(corrp_thr "$NPERM")
 TMP="${TMPDIR:-/tmp}/vcmp"; mkdir -p "$TMP"
 OUT="$MINDLOCK_ROOT/group/variant_compare_numbers.txt"
 

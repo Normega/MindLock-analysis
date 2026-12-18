@@ -124,9 +124,11 @@ note <- ggdraw() + draw_label(paste0(
   "specified as a pair."),
   size = 7.5, x = 0, hjust = 0, colour = MUTED, lineheight = 1.25)
 
-final <- plot_grid(ttl, pA, plot_grid(pB, pC, nrow = 1), note, ncol = 1,
-                   rel_heights = c(0.08, 1, 0.72, 0.34)) +
+# No embedded title or note (journal rule, as for the main figures): the supplement's
+# figure legend carries the explanation, so numbers live in one place.
+final <- plot_grid(pA, plot_grid(pB, pC, nrow = 1), ncol = 1,
+                   rel_heights = c(1, 0.72)) +
   theme(plot.background = element_rect(fill = SURF, colour = NA))
-ggsave(OUT, final, width = 8.2, height = 8.0, dpi = 400, bg = SURF)
+ggsave(OUT, final, width = 8.2, height = 6.6, dpi = 400, bg = SURF)
 cat(sprintf("SAVED %s\n  slices z = %s\n", OUT,
             paste(vapply(ks, \(k) sprintf("%+d", round(ctx$i2z(k))), ""), collapse = ", ")))

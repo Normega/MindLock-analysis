@@ -1,103 +1,100 @@
 
-### H1  Suicide > Neutral   (TFCE pcorr<.05; 4558 voxels @2mm)
+### H1  Suicide > Neutral   (TFCE pFWE<0.025 per tail; 1805 voxels @2mm)
    k(vox)   peak t   peak MNI (x y z)  Harvard-Oxford
-   3314     4.30       32  -12   24      near 3% Central Opercular Cortex (4mm)
-   lmax     4.16      -20  -16    4      85% Left Cerebral White Matter
-   lmax     4.01      -12  -34   24      near 6% Cingulate Gyrus (4mm)
+   990      4.01      -12  -34   24      near 6% Cingulate Gyrus (4mm)
    lmax     3.91       26  -34   24      near 3% Parietal Operculum Cortex (8mm)
-   lmax     3.88      -24    0   34      near 1% Middle Frontal Gyrus (4mm)
    lmax     3.86      -22  -20   26      100% Left Cerebral White Matter
-   610      4.36      -52  -56   38      50% Angular Gyrus, 14% Supramarginal Gyrus
-   lmax     3.53      -60  -38   38      60% Supramarginal Gyrus, anterior division
-   552      4.45       58  -28   38      49% Supramarginal Gyrus, anterior division
-   lmax     4.11       64  -22   24      53% Supramarginal Gyrus, anterior division
-   lmax     3.29       62  -42   34      62% Supramarginal Gyrus, posterior division
-   lmax     3.13       48  -48   32      34% Angular Gyrus, 11% Supramarginal Gyrus
-   66       2.93       -6  -24   38      39% Cingulate Gyrus, posterior division
-   16       3.38      -52  -26   30      21% Supramarginal Gyrus, anterior division
+   lmax     3.81        0  -20    4      48% Left Thalamus
+   lmax     3.48       -4  -14   24      near 2% Cingulate Gyrus (4mm)
+   lmax     2.81      -26  -22   44      near 3% Precentral Gyrus (4mm)
+   511      4.30       32  -12   24      near 3% Central Opercular Cortex (4mm)
+   lmax     3.80       18   -6   24      62% Right Caudate
+   lmax     3.21       24  -18    0      76% Right Cerebral White Matter
+   138      4.36      -52  -56   38      50% Angular Gyrus, 14% Supramarginal Gyrus
+   56       4.45       58  -28   38      49% Supramarginal Gyrus, anterior division
+   45       4.16      -20  -16    4      85% Left Cerebral White Matter
+   24       3.53      -12  -48   28      18% Cingulate Gyrus, posterior division
+   17       3.88      -24    0   34      near 1% Middle Frontal Gyrus (4mm)
+   12       3.32       20   30   18      near 1% Inferior Frontal Gyrus (8mm)
 
-### H1  Neutral > Suicide   (TFCE pcorr<.05; 8271 voxels @2mm)
+### H1  Neutral > Suicide   (TFCE pFWE<0.025 per tail; 7333 voxels @2mm)
    k(vox)   peak t   peak MNI (x y z)  Harvard-Oxford
-   4997     10.40     -16  -62   20      49% Precuneous Cortex, 18% Supracalcarine Cortex
+   4698     10.40     -16  -62   20      49% Precuneous Cortex, 18% Supracalcarine Cortex
    lmax     9.97       18  -56   18      60% Precuneous Cortex, 13% Supracalcarine Cortex
    lmax     8.43      -12  -54    4      39% Precuneous Cortex, 31% Lingual Gyrus
    lmax     8.33      -28  -44  -10      33% Lingual Gyrus, 32% Temporal Occipital Fusiform Cortex
    lmax     8.33       26  -40  -12      42% Lingual Gyrus, 24% Temporal Occipital Fusiform Cortex
    lmax     7.36       16  -50    4      36% Cingulate Gyrus, posterior division
-   1763     6.77       10  -66   54      33% Precuneous Cortex, 19% Lateral Occipital Cortex
+   1412     6.77       10  -66   54      33% Precuneous Cortex, 19% Lateral Occipital Cortex
    lmax     4.82      -10  -68   54      33% Lateral Occipital Cortex, superior division
    lmax     4.68        2  -44   44      59% Precuneous Cortex, 27% Cingulate Gyrus
-   lmax     3.34      -10  -62   68      49% Lateral Occipital Cortex, superior division
-   615      6.91       40  -78   32      76% Lateral Occipital Cortex, superior division
+   516      6.91       40  -78   32      76% Lateral Occipital Cortex, superior division
    lmax     4.82       50  -68   24      74% Lateral Occipital Cortex, superior division
-   508      7.73      -38  -82   32      77% Lateral Occipital Cortex, superior division
-   367      6.25       28    8   58      27% Middle Frontal Gyrus, 27% Superior Frontal Gyrus
-   21       3.55      -20  -18  -22      36% Parahippocampal Gyrus, anterior division
+   432      7.73      -38  -82   32      77% Lateral Occipital Cortex, superior division
+   275      6.25       28    8   58      27% Middle Frontal Gyrus, 27% Superior Frontal Gyrus
 
-### H2  Analytic > Decentered (reactivity)   (TFCE pcorr<.05; 24166 voxels @2mm)
+### H2  Analytic > Decentered (reactivity)   (TFCE pFWE<0.025 per tail; 16196 voxels @2mm)
    k(vox)   peak t   peak MNI (x y z)  Harvard-Oxford
-   19502    5.24      -36   10    8      37% Frontal Operculum Cortex, 24% Central Opercular Cortex
+   14992    5.24      -36   10    8      37% Frontal Operculum Cortex, 24% Central Opercular Cortex
    lmax     4.90       10    4   56      42% Juxtapositional Lobule Cortex (formerly Supplementary Motor Cortex), 3% Paracingulate Gyrus
    lmax     4.75        2  -86    4      30% Supracalcarine Cortex, 29% Intracalcarine Cortex
    lmax     4.60      -10   12   36      28% Paracingulate Gyrus, 27% Cingulate Gyrus
    lmax     4.60      -30  -44   54      45% Superior Parietal Lobule, 9% Postcentral Gyrus
    lmax     4.42      -42   10   -6      58% Insular Cortex, 4% Central Opercular Cortex
-   4460     4.34       44   12    2      36% Frontal Operculum Cortex, 22% Central Opercular Cortex
-   lmax     3.83       42  -32   20      68% Parietal Operculum Cortex, 10% Planum Temporale
-   lmax     3.79       -4  -18    8      100% Left Thalamus
+   497      3.83       42  -32   20      68% Parietal Operculum Cortex, 10% Planum Temporale
    lmax     3.74       34  -28   34      near 2% Supramarginal Gyrus (4mm)
-   lmax     3.53       34    0  -10      95% Right Cerebral White Matter
-   lmax     3.46      -12    6    8      51% Left Cerebral White Matter
-   87       3.24       40    0   50      30% Middle Frontal Gyrus, 27% Precentral Gyrus
-   84       3.17       20  -28  -24      33% Parahippocampal Gyrus, posterior division
-   14       2.41      -68  -34   38      12% Supramarginal Gyrus, anterior division
+   lmax     3.35       58  -30   20      39% Parietal Operculum Cortex, 24% Planum Temporale
+   lmax     3.03       62  -12   10      52% Central Opercular Cortex, 19% Planum Temporale
+   274      3.79       -4  -18    8      100% Left Thalamus
+   lmax     3.18       12  -22    4      100% Right Thalamus
+   lmax     2.69       -4   -2    6      53% Left Thalamus
+   110      4.34       44   12    2      36% Frontal Operculum Cortex, 22% Central Opercular Cortex
+   98       3.59      -58  -54   14      41% Angular Gyrus, 19% Supramarginal Gyrus
+   79       3.39       34   -2    4      1% Insular Cortex
+   37       3.46      -12    6    8      51% Left Cerebral White Matter
+   24       3.53       34    0  -10      95% Right Cerebral White Matter
+   24       2.96       20  -12   62      24% Precentral Gyrus, 18% Superior Frontal Gyrus
+   12       2.71      -40  -52  -14      38% Temporal Occipital Fusiform Cortex, 20% Inferior Temporal Gyrus
+   12       3.31       14    8    6      90% Right Cerebral White Matter
+   10       2.68      -22    2   44      5% Superior Frontal Gyrus, 1% Middle Frontal Gyrus
 
-### Simple  Suicide>Neutral WITHIN Analytic   (TFCE pcorr<.05; 20503 voxels @2mm)
+### Simple  Suicide>Neutral WITHIN Analytic   (TFCE pFWE<0.025 per tail; 13672 voxels @2mm)
    k(vox)   peak t   peak MNI (x y z)  Harvard-Oxford
-   16855    4.97      -54    4   14      61% Precentral Gyrus, 5% Inferior Frontal Gyrus
+   11979    4.97      -54    4   14      61% Precentral Gyrus, 5% Inferior Frontal Gyrus
    lmax     4.83      -30  -44   54      45% Superior Parietal Lobule, 9% Postcentral Gyrus
    lmax     4.72       62  -24   24      52% Supramarginal Gyrus, anterior division
    lmax     4.57       58  -30   38      49% Supramarginal Gyrus, anterior division
    lmax     4.37      -58  -28   24      35% Supramarginal Gyrus, anterior division
    lmax     4.30      -66  -34   38      35% Supramarginal Gyrus, anterior division
-   2287     4.38       46  -70   -6      64% Lateral Occipital Cortex, inferior division
+   1189     4.38       46  -70   -6      64% Lateral Occipital Cortex, inferior division
    lmax     3.91       28  -74   10      1% Cuneal Cortex, 1% Lateral Occipital Cortex
-   lmax     3.61       40  -52  -14      44% Temporal Occipital Fusiform Cortex, 2% Inferior Temporal Gyrus
    lmax     3.50        8  -82   38      56% Cuneal Cortex, 12% Precuneous Cortex
    lmax     3.37       28  -88   18      36% Lateral Occipital Cortex, superior division
    lmax     3.19       50  -56    0      40% Middle Temporal Gyrus, temporooccipital part
-   489      3.86      -50  -56    0      23% Middle Temporal Gyrus, temporooccipital part
-   lmax     3.33      -38  -62  -10      13% Occipital Fusiform Gyrus, 13% Temporal Occipital Fusiform Cortex
-   lmax     2.90      -48  -80    4      83% Lateral Occipital Cortex, inferior division
-   444      3.33        0  -58   -4      near 5% Lingual Gyrus (4mm)
-   lmax     3.11       20  -60  -16      7% Temporal Occipital Fusiform Cortex, 7% Lingual Gyrus
-   lmax     2.84       34  -62  -10      21% Occipital Fusiform Gyrus, 13% Temporal Occipital Fusiform Cortex
-   lmax     2.76      -12  -56  -14      1% Lingual Gyrus
-   153      3.36      -10  -86   38      34% Lateral Occipital Cortex, superior division
-   lmax     2.82      -24  -82   28      48% Lateral Occipital Cortex, superior division
-   151      3.63       26  -46   68      57% Superior Parietal Lobule, 8% Postcentral Gyrus
-   25       2.71       60  -54   34      66% Angular Gyrus, 8% Lateral Occipital Cortex
-   23       2.79       66  -42   12      46% Supramarginal Gyrus, posterior division
-   20       3.55      -58  -64   14      35% Lateral Occipital Cortex, superior division
-   18       2.32      -24  -26   -6      24% Left Cerebral White Matter
-   17       2.79       32  -60  -20      23% Temporal Occipital Fusiform Cortex, 4% Occipital Fusiform Gyrus
+   lmax     3.14       -2  -88   12      28% Supracalcarine Cortex, 22% Cuneal Cortex
+   397      3.88       46    6    4      63% Central Opercular Cortex, 6% Frontal Operculum Cortex
+   lmax     3.21       42   -8    0      72% Insular Cortex, 3% Planum Polare
+   lmax     2.83       56    4   18      46% Precentral Gyrus, 2% Postcentral Gyrus
+   63       3.61       40  -52  -14      44% Temporal Occipital Fusiform Cortex, 2% Inferior Temporal Gyrus
+   29       3.86      -50  -56    0      23% Middle Temporal Gyrus, temporooccipital part
 
-### Simple  Neutral>Suicide WITHIN Decentered   (TFCE pcorr<.05; 12280 voxels @2mm)
+### Simple  Neutral>Suicide WITHIN Decentered   (TFCE pFWE<0.025 per tail; 10319 voxels @2mm)
    k(vox)   peak t   peak MNI (x y z)  Harvard-Oxford
-   7183     10.30      20  -56   18      51% Precuneous Cortex, 13% Supracalcarine Cortex
+   6370     10.30      20  -56   18      51% Precuneous Cortex, 13% Supracalcarine Cortex
    lmax     9.20      -12  -54    4      39% Precuneous Cortex, 31% Lingual Gyrus
    lmax     9.10      -18  -62   18      39% Precuneous Cortex, 32% Supracalcarine Cortex
    lmax     7.86        8  -52    6      45% Precuneous Cortex, 24% Cingulate Gyrus
    lmax     7.65       26  -40  -12      42% Lingual Gyrus, 24% Temporal Occipital Fusiform Cortex
    lmax     6.94      -30  -42  -10      28% Lingual Gyrus, 21% Temporal Occipital Fusiform Cortex
-   3098     6.45       10  -56   52      53% Precuneous Cortex, 7% Superior Parietal Lobule
+   2544     6.45       10  -56   52      53% Precuneous Cortex, 7% Superior Parietal Lobule
    lmax     4.75       -4  -38   46      43% Cingulate Gyrus, posterior division
    lmax     4.62       -8  -68   64      42% Lateral Occipital Cortex, superior division
    lmax     3.43       18  -70   48      39% Lateral Occipital Cortex, superior division
    lmax     3.09      -18  -78   48      61% Lateral Occipital Cortex, superior division
    lmax     3.08       -6  -52   68      42% Precuneous Cortex, 14% Superior Parietal Lobule
-   772      5.63       38  -78   34      70% Lateral Occipital Cortex, superior division
+   576      5.63       38  -78   34      70% Lateral Occipital Cortex, superior division
    lmax     5.33       52  -68   24      77% Lateral Occipital Cortex, superior division
-   695      6.68      -38  -80   32      66% Lateral Occipital Cortex, superior division
-   369      5.62       26    8   52      33% Superior Frontal Gyrus, 28% Middle Frontal Gyrus
-   154      4.65      -28    8   54      29% Middle Frontal Gyrus, 14% Superior Frontal Gyrus
+   541      6.68      -38  -80   32      66% Lateral Occipital Cortex, superior division
+   232      5.62       26    8   52      33% Superior Frontal Gyrus, 28% Middle Frontal Gyrus
+   46       4.65      -28    8   54      29% Middle Frontal Gyrus, 14% Superior Frontal Gyrus
+   10       2.98       20  -84   20      31% Lateral Occipital Cortex, superior division

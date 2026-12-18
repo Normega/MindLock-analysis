@@ -40,10 +40,10 @@ FD  <- file.path(ROOT, "figures", "figdata", V)
 G   <- file.path(ROOT, "group", V)
 OUT <- file.path(ROOT, "figures", "Figure_frame.png")
 
-# Same threshold convention as prep_figdata.sh / cluster_tables.sh: pcorr < .05 means
-# corrp STRICTLY > 0.95, and fslmaths/R comparisons on `>` would still admit the 0.95
-# level itself if we wrote 0.95, because corrp is quantised at 1/NPERM.
-THR <- 0.9500001
+# Same threshold as prep_figdata.sh / cluster_tables.sh: pFWE < PFWE_TAIL per tail
+# (config.sh), half a quantisation step above 1 - PFWE_TAIL.
+source(file.path(ROOT, "code", "corrp_threshold.R"))
+THR <- corrp_thr()
 
 N <- length(readLines(file.path(G, "Frame_DecVsAnal", "design.keep")))
 

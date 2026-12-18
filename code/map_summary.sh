@@ -21,7 +21,7 @@ SCRIPTDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 G="${GROUPBASE:-$MINDLOCK_ROOT/group}/$V"
 OUT="${GROUPBASE:-$MINDLOCK_ROOT/group}/map_summary_$V.txt"
 T=$(mktemp -d); trap 'rm -rf "$T"' EXIT
-THR=$(awk -v n="$NPERM" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+THR=$(corrp_thr "$NPERM")
 STD="$FSLDIR/data/standard/MNI152_T1_2mm_brain"
 SUB="$FSLDIR/data/atlases/HarvardOxford/HarvardOxford-sub-maxprob-thr25-2mm.nii.gz"
 fslmaths "$SUB" -thr 1 -uthr 1 -bin "$T/a"; fslmaths "$SUB" -thr 12 -uthr 12 -bin "$T/b"

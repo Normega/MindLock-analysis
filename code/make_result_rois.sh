@@ -36,7 +36,7 @@ V="${1:-A}"
 SCRIPTDIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 . "$SCRIPTDIR/config.sh"
 NPERM="${NPERM:-5000}"
-THR=$(awk -v n="$NPERM" 'BEGIN{printf "%.6f", 0.95 + 0.5/n}')
+THR=$(corrp_thr "$NPERM")
 G="$MINDLOCK_ROOT/group/$V"
 OUT="$MINDLOCK_ROOT/group/roi"
 REF="$G/group_mask.nii.gz"

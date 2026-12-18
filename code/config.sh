@@ -22,3 +22,16 @@ FSLDIR="${FSLDIR:-$HOME/fsl}"
 export FSLDIR
 [ -f "$FSLDIR/etc/fslconf/fsl.sh" ] && . "$FSLDIR/etc/fslconf/fsl.sh"
 export PATH="$FSLDIR/share/fsl/bin:$PATH"
+
+# Whole-brain inference threshold on the randomise corrp (1 - p) maps. PFWE_TAIL is the
+# familywise alpha PER TAIL: each direction is a separate contrast with its own FWE
+# correction, so .025 per tail is a two-sided .05 (decided 2026-10-29; until then .05
+# per tail was used). The sensitivity levels .05 and .005 per tail are tabulated by
+# code/threshold_sensitivity.sh. R scripts read the same value via code/corrp_threshold.R.
+#
+# corrp is quantised at 1/NPERM and `fslmaths -thr` is inclusive, so the cut sits half a
+# step above 1 - PFWE_TAIL: it excludes voxels at exactly p = PFWE_TAIL and keeps the
+# next level up. Pass NPERM if a script uses a non-default permutation count.
+PFWE_TAIL="${PFWE_TAIL:-0.025}"
+export PFWE_TAIL
+corrp_thr(){ awk -v p="${2:-$PFWE_TAIL}" -v n="${1:-${NPERM:-5000}}" 'BEGIN{printf "%.6f", 1 - p + 0.5/n}'; }

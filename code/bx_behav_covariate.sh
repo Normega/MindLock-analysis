@@ -63,7 +63,7 @@ run_bx() { # <test> <cope_idx> <cov>
             -m "$GMASK" -T -n "$NPERM" -x --uncorrp -D 2>&1 | tee "$d/randomise.log"
   for tail in 1 2; do
     local f="$d/${test}_tfce_corrp_tstat${tail}.nii.gz"
-    [ -f "$f" ] && echo "   tstat$tail  $(fslstats "$f" -l 0.95 -V | awk '{print $1}') voxels (corrp > 0.95)"
+    [ -f "$f" ] && echo "   tstat$tail  $(fslstats "$f" -l "$(corrp_thr "$NPERM")" -V | awk '{print $1}') voxels (corrp > $(corrp_thr "$NPERM"))"
   done
 }
 

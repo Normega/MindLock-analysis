@@ -79,13 +79,15 @@ resample_hires () {  # <in> <out>
   flirt -in "$1" -ref "$FD/std_brain.nii.gz" -applyxfm -usesqform -interp nearestneighbour -out "$2"
 }
 
-# --- thresholded stat maps (TFCE FWE pcorr < .05  =>  corrp map STRICTLY > 0.95;
-#     `fslmaths -thr` is inclusive, so use 0.9500001 or voxels at exactly p=.05 sneak in).
-#     Thresholding happens AT THE NATIVE FUNCTIONAL GRID, before upsampling for
-#     display -- doing it after would let interpolation blur voxels across the p=.05
-#     boundary and change which voxels count as significant. ---
+# --- thresholded stat maps (TFCE pFWE < PFWE_TAIL per tail, from config.sh; corrp_thr
+#     sits half a permutation step above 1 - PFWE_TAIL because `fslmaths -thr` is
+#     inclusive). Thresholding happens AT THE NATIVE FUNCTIONAL GRID, before upsampling
+#     for display -- doing it after would let interpolation blur voxels across the
+#     threshold and change which voxels count as significant. ---
+THR=$(corrp_thr)
+echo "   corrp threshold: $THR (pFWE < $PFWE_TAIL per tail)"
 thr_map () {  # <corrp> <tstat> <out>
-  fslmaths "$1" -thr 0.9500001 -bin "$FD/.m"
+  fslmaths "$1" -thr "$THR" -bin "$FD/.m"
   fslmaths "$2" -mas "$FD/.m" "$FD/.coarse"
   resample_hires "$FD/.coarse" "$3"
   echo "   $(basename "$3"): $(fslstats "$FD/.m" -V | awk '{print $1}') vox (native grid), max t=$(fslstats "$3" -R | awk '{print $2}')"
@@ -105,6 +107,20 @@ if [ -f "${FR}_tfce_corrp_tstat1.nii.gz" ]; then
   thr_map "${FR}_tfce_corrp_tstat2.nii.gz" "${FR}_tstat2.nii.gz" "$FD/Frame_anal_t"  # Analytic > Decentered
 fi
 
+# --- the four conditions, each against the implicit baseline (Cell_*; one-sample, both
+#     tails). One SIGNED map per condition: t where either tail survives, positive =
+#     activation, negative = deactivation. tstat2 is -tstat1 for these designs, so the
+#     sign comes from tstat1 throughout. Guarded like the frame maps. ---
+for c in Anal_Neutral Anal_Suicide Dec_Neutral Dec_Suicide; do
+  CE="$G/Cell_$c/Cell_$c"
+  [ -f "${CE}_tfce_corrp_tstat1.nii.gz" ] || continue
+  fslmaths "${CE}_tfce_corrp_tstat1.nii.gz" -thr "$THR" -bin "$FD/.m"
+  fslmaths "${CE}_tfce_corrp_tstat2.nii.gz" -thr "$THR" -bin -add "$FD/.m" -bin "$FD/.m"
+  fslmaths "${CE}_tstat1.nii.gz" -mas "$FD/.m" "$FD/.coarse"
+  resample_hires "$FD/.coarse" "$FD/Cell_${c}_t"
+  echo "   Cell_${c}_t: $(fslstats "$FD/.coarse" -l 0 -V | awk '{print $1}') vox activated, $(fslstats "$FD/.coarse" -u 0 -V | awk '{print $1}') deactivated (native grid)"
+done
+
 if [ ! -d "$G/SE_reactivity_Anal" ]; then
   rm -f "$FD/.m.nii.gz" "$FD/.coarse.nii.gz"
   echo "   SKIP Figure 4 layers and ROI extracts — $G has H1/H2 only"
@@ -114,7 +130,7 @@ fi
 
 # --- Figure 4 layers (thresholded on the native grid, upsampled for display, as above) ---
 SA="$G/SE_reactivity_Anal/SE_reactivity_Anal"
-fslmaths "${SA}_tfce_corrp_tstat1.nii.gz" -thr 0.9500001 -bin "$FD/.coarse"
+fslmaths "${SA}_tfce_corrp_tstat1.nii.gz" -thr "$THR" -bin "$FD/.coarse"
 resample_hires "$FD/.coarse" "$FD/react_mask_Anal"
 echo "   react_mask_Anal: $(fslstats "$FD/.coarse" -V | awk '{print $1}') vox (native grid)"
 RS="$G/H3_rrs_simple_Anal/H3_rrs_simple_Anal"
@@ -129,7 +145,7 @@ cp "$G/SE_reactivity_Anal/design.keep" "$FD/roi/subjects.txt"
 echo "   subjects: $(wc -l < "$FD/roi/subjects.txt")"
 
 # H2 cluster ROI (Analytic>Decentered, TFCE corrected) -> the 2x2 cells + reactivities
-fslmaths "${H2}_tfce_corrp_tstat2.nii.gz" -thr 0.9500001 -bin "$FD/roi/H2roi_mask"
+fslmaths "${H2}_tfce_corrp_tstat2.nii.gz" -thr "$THR" -bin "$FD/roi/H2roi_mask"
 declare -A SRC=( [c3]="$G/SE_reactivity_Dec/cope4d.nii.gz" [c4]="$G/SE_reactivity_Anal/cope4d.nii.gz" \
                  [c5]="$G/Cell_Dec_Neutral/cope4d.nii.gz"  [c6]="$G/Cell_Dec_Suicide/cope4d.nii.gz" \
                  [c7]="$G/Cell_Anal_Neutral/cope4d.nii.gz" [c8]="$G/Cell_Anal_Suicide/cope4d.nii.gz" )

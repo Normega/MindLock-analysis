@@ -172,11 +172,12 @@ NOTE_TXT <- sprintf(paste0(
 note <- ggdraw() + draw_label(NOTE_TXT, size = 7.5, x = 0, hjust = 0, colour = MUTED,
   lineheight = 1.2)
 
+# No embedded title or note (journal rule, as for the main figures): the supplement's
+# figure legend carries the explanation, so numbers live in one place.
 ggsave(OUT_AX,
-  plot_grid(ttl, brains, bars, note, ncol = 1,
-            rel_heights = c(0.09, 1, 0.10, note_h(NOTE_TXT))) +
+  plot_grid(brains, bars, ncol = 1, rel_heights = c(1, 0.10)) +
     theme(plot.background = element_rect(fill = SURF, colour = NA)),
-  width = 8.6, height = 5.6, dpi = 400, bg = SURF)
+  width = 8.6, height = 5.0, dpi = 400, bg = SURF)
 
 ## ---- figure 2: triplanar at the dominant loci -------------------------------
 loci <- rbindlist(list(
@@ -194,6 +195,17 @@ loci[, lab := ifelse(grepl("REVIEW", lab), "white matter (no cortical label)",
 loci[, lab := sub(",\\s*\\w+\\s+division$", "", lab)]
 loci[, lab := sub("Precuneous", "Precuneus", lab)]   # match Figure 2's spelling
 loci[, lab := sub("\\s+(Cortex|Gyrus)$", "", lab)]   # as short_label() does
+# atlas_label() searches up to 8 mm for a cortical label when the peak itself has none, so a
+# deep white-matter peak would otherwise be captioned with the nearest cortex alone.
+in_wm <- function(x, y, z) {
+  q <- \(a) paste(suppressWarnings(system2("atlasquery", c("-a", shQuote(a), "-c",
+         sprintf("%g,%g,%g", x, y, z)), stdout = TRUE, stderr = FALSE)), collapse = " ")
+  grepl("No label found", q("Harvard-Oxford Cortical Structural Atlas")) &&
+    grepl("^[^%]*%\\s*\\w+ Cerebral White Matter", sub(".*</b><br>", "",
+          q("Harvard-Oxford Subcortical Structural Atlas")))
+}
+loci[, wm := mapply(in_wm, x, y, z)]
+loci[wm == TRUE & !grepl("^white matter", lab), lab := sprintf("White matter, near %s", tolower(lab))]
 
 # Panel widths must follow each plane's own aspect ratio. All three panels use
 # coord_fixed, so if they are given equal widths the tallest-aspect plane (axial,
@@ -222,9 +234,9 @@ mk_tp <- function(r, plane) {
 }
 row_tp <- function(r) {
   side <- ggdraw() + draw_label(sprintf(
-    "%s\n%s\nk = %d vox,  peak t = %.2f\n%d, %d, %d",
+    "%s\n%s\npeak t = %.2f\n%d, %d, %d",
     c(pos = "Suicide > Neutral", neg = "Neutral > Suicide")[loci$dir[r]],
-    loci$lab[r], loci$k[r], loci$t[r], round(loci$x[r]), round(loci$y[r]),
+    loci$lab[r], loci$t[r], round(loci$x[r]), round(loci$y[r]),
     round(loci$z[r])),
     size = 8, x = 0, hjust = 0, vjust = .5, colour = INK, lineheight = 1.35)
   planes <- c("sagittal", "coronal", "axial")
@@ -248,10 +260,10 @@ note2 <- ggdraw() + draw_label(NOTE2_TXT,
   size = 7.5, x = 0, hjust = 0, colour = MUTED, lineheight = 1.2)
 
 ggsave(OUT_TP,
-  plot_grid(ttl2, plot_grid(plotlist = lapply(seq_len(nrow(loci)), row_tp), ncol = 1),
-            bars, note2, ncol = 1, rel_heights = c(0.09, 1, 0.10, note_h(NOTE2_TXT))) +
+  plot_grid(plot_grid(plotlist = lapply(seq_len(nrow(loci)), row_tp), ncol = 1),
+            bars, ncol = 1, rel_heights = c(1, 0.10)) +
     theme(plot.background = element_rect(fill = SURF, colour = NA)),
-  width = 8.6, height = 6.4, dpi = 400, bg = SURF)
+  width = 8.6, height = 5.8, dpi = 400, bg = SURF)
 
 ## ---- report ------------------------------------------------------------------
 cat(sprintf("SAVED %s\n  slices z = %s\n", OUT_AX,

@@ -19,6 +19,8 @@ set -uo pipefail
 ROOT="${MINDLOCK_ROOT:-/media/normega/BigStore/Mindlock}"
 CODE="$ROOT/code"
 NPERM="${NPERM:-5000}"
+. "$CODE/config.sh"
+THR=$(corrp_thr "$NPERM")
 STAMP="$(date +%Y%m%d)"
 ARCH="$ROOT/group/h3risk_precomposite_$STAMP"
 LOG="$ROOT/group/rerun_h3risk_$STAMP.log"
@@ -67,7 +69,7 @@ for spec in "${TREES[@]}"; do
       f="$d/${t}_tfce_corrp_tstat${s}.nii.gz"
       if [ -f "$f" ]; then
         printf "%-14s %-22s N=%-3s tstat%s sig=%s maxcorrp=%s\n" "$label" "$t" "$n" "$s" \
-          "$(fslstats "$f" -l 0.95 -V | awk '{print $1}')" "$(fslstats "$f" -R | awk '{print $2}')"
+          "$(fslstats "$f" -l "$THR" -V | awk '{print $1}')" "$(fslstats "$f" -R | awk '{print $2}')"
       else
         printf "%-14s %-22s N=%-3s tstat%s *** MISSING ***\n" "$label" "$t" "$n" "$s"
       fi
